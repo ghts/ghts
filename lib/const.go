@@ -182,34 +182,6 @@ func (p T주소) TCP주소() string {
 	return "tcp://" + p.G단축값()
 }
 
-func (p T주소) HTTPS주소(추가_인수 ...string) string {
-	if len(추가_인수) > 0 {
-		추가url := 추가_인수[0]
-
-		if !strings.HasPrefix(추가url, "/") {
-			추가url = "/" + 추가url
-		}
-
-		return "https://" + p.G단축값() + 추가url
-	}
-
-	return "https://" + p.G단축값()
-}
-
-func (p T주소) WS주소(추가_인수 ...string) string {
-	if len(추가_인수) > 0 {
-		추가url := 추가_인수[0]
-
-		if !strings.HasPrefix(추가url, "/") {
-			추가url = "/" + 추가url
-		}
-
-		return "ws://" + p.G단축값() + 추가url
-	}
-
-	return "ws://" + p.G단축값()
-}
-
 func (p T주소) String() string {
 	return p.G단축값()
 }
