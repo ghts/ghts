@@ -14,7 +14,6 @@ import (
 	"strconv"
 	"strings"
 	"time"
-	"unicode"
 )
 
 // 배열은 값으로 복사되므로 배열을 전달 받으면 복사해도 원본에 반영되지 않음.
@@ -165,10 +164,6 @@ func EUC_KR2Go문자열(값 any) (문자열 string, 에러 error) {
 	return 문자열, New에러(
 		"EUC_KR2Go문자열 : EUC-KR 디코딩 중 표기 불가능한 바이트를 발견해 U+FFFD로 대체됨.\n원본 바이트 : %#v\n문자열 : '%v'",
 		바이트_모음, string(디코딩_결과))
-}
-
-func F앞뒤_따옴표_제거(값 string) string {
-	return strings.TrimSpace(strings.Trim(strings.Trim(값, `"`), `'`))
 }
 
 func F2문자열(값_모음 ...any) string {
@@ -365,31 +360,6 @@ func F2정수64_공백은_0(값 any) (int64, error) {
 	}
 
 	return F2정수64(값)
-}
-
-func F2정수64_모음(값_모음 []any) ([]int64, error) {
-	정수64_모음 := make([]int64, 0)
-
-	for _, 값 := range 값_모음 {
-		정수64, 에러 := F2정수64(값)
-
-		if 에러 != nil {
-			return nil, 에러
-		}
-
-		정수64_모음 = append(정수64_모음, 정수64)
-	}
-
-	return 정수64_모음, nil
-}
-
-func F2큰_정수(값 any) (*big.Int, error) {
-	정수64, 에러 := F2정수64(값)
-	if 에러 != nil {
-		return nil, 에러
-	}
-
-	return big.NewInt(정수64), nil
 }
 
 func F2실수(값 any) (float64, error) {
@@ -634,24 +604,8 @@ func F2일자별_시각(일자 time.Time, 포맷 string, 값 any) (time.Time, er
 	return 반환값, nil
 }
 
-func F2일자별_시각_단순형_공백은_초기값(일자 time.Time, 포맷 string, 값 any) time.Time {
-	if F앞뒤_공백_제거(값) == "" {
-		return time.Time{}
-	}
-
-	return F확인2(F2일자별_시각(일자, 포맷, 값))
-}
-
 func F2금일_시각(포맷 string, 값 any) (time.Time, error) {
 	return F2일자별_시각(F금일(), 포맷, 값)
-}
-
-func F2금일_시각_단순형_공백은_초기값(포맷 string, 값 any) time.Time {
-	if F앞뒤_공백_제거(값) == "" {
-		return time.Time{}
-	}
-
-	return F확인2(F2금일_시각(포맷, 값))
 }
 
 func F2금일_한국_시각(시, 분, 초 int) (금일_시각 time.Time, 에러 error) {
@@ -964,15 +918,4 @@ func F바이트_변환값_해석(바이트_변환값 *S바이트_변환) (해석
 	}
 
 	return nil, New에러with출력("F바이트_변환값_해석() 예상하지 못한 자료형. '%v'\n", 자료형_문자열)
-}
-
-func F특수_공백문자_제거(문자열 string) string {
-	const 일반_공백문자 = '\u0020'
-
-	return strings.Map(func(룬 rune) rune {
-		if unicode.IsSpace(룬) {
-			return 일반_공백문자
-		}
-		return 룬
-	}, 문자열)
 }

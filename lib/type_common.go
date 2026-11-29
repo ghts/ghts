@@ -4,14 +4,7 @@ import (
 	"bytes"
 	"encoding/binary"
 	"strings"
-	"time"
 )
-
-var 비어있는_일자값 = time.Time{}
-
-func F비어있는_일자값() time.Time {
-	return 비어있는_일자값
-}
 
 type S비어있음 struct{}
 

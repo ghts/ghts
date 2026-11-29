@@ -125,11 +125,6 @@ func F주소_설정() {
 	}
 }
 
-func F주소_재설정() {
-	주소_설정_완료.S값(false)
-	F주소_설정()
-}
-
 func F무시해야할_에러_메시지(에러_메시지 string) bool {
 	return strings.Contains(에러_메시지, "주문이 접수 대기") ||
 		strings.Contains(에러_메시지, "원주문번호를 잘못 입력") ||

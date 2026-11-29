@@ -437,14 +437,6 @@ type S콜백_정수값 struct {
 	M정수값 int
 }
 
-func New콜백_참거짓(콜백 T콜백, 참거짓 bool) *S콜백_참거짓 {
-	s := new(S콜백_참거짓)
-	s.S콜백_기본형 = New콜백_기본형(콜백)
-	s.M참거짓 = 참거짓
-
-	return s
-}
-
 type S콜백_참거짓 struct {
 	*S콜백_기본형
 	M참거짓 bool

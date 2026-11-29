@@ -4,7 +4,6 @@ import (
 	lb "github.com/ghts/ghts/lib"
 
 	"math"
-	"strconv"
 	"strings"
 )
 
@@ -268,20 +267,6 @@ func F기하_수익율(수익율_모음 []float64) float64 {
 	}
 
 	return math.Round((기하_수익율*100-100)*1000) / 1000
-}
-
-func F기간(시작일, 종료일 uint32) int {
-	시작, 에러 := lb.F2포맷된_일자("20060102", strconv.Itoa(int(시작일)))
-	if 에러 != nil {
-		return 0
-	}
-
-	종료, 에러 := lb.F2포맷된_일자("20060102", strconv.Itoa(int(종료일)))
-	if 에러 != nil {
-		return 0
-	}
-
-	return int(종료.Sub(시작).Hours() / 24)
 }
 
 func F종목코드_보정(값 any) string {

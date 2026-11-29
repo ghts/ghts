@@ -107,10 +107,6 @@ func F같음(값, 비교값 any) bool {
 	return false
 }
 
-func F동일값_존재[T comparable](값 T, 비교값_모음 ...T) bool {
-	return slices.Contains(비교값_모음, 값)
-}
-
 func F합계[T T숫자](값_모음 ...T) T {
 	합계 := T(0)
 
@@ -384,32 +380,9 @@ func F절대값[T T숫자](값 T) T {
 	return 값
 }
 
-func F절대값_Duration(값 time.Duration) time.Duration {
-	if 값 < 0 {
-		return 값 * -1
-	}
-
-	return 값
-}
-
 func F대기(기간 time.Duration) { time.Sleep(기간) }
 func F대기_초[T constraints.Integer | constraints.Float](초 T) {
 	time.Sleep(P1초 * time.Duration(초))
-}
-func F대기_분[T constraints.Integer | constraints.Float](분 T) {
-	time.Sleep(P1분 * time.Duration(분))
-}
-func F대기_시간[T constraints.Integer | constraints.Float](시간 T) {
-	time.Sleep(P1시간 * time.Duration(시간))
-}
-
-func F신호_수신(채널 <-chan T신호) bool {
-	select {
-	case <-채널:
-		return true
-	default:
-		return false
-	}
 }
 
 func F인터넷에_접속됨() bool {
@@ -661,12 +634,11 @@ func F슬라이스_복사[T ~[]E, E any](값 T) T {
 	return slices.Clone(값)
 }
 
-// 이하 최대 스레드 수량 관련 함수
+func F단일_스레드_모드() { runtime.GOMAXPROCS(1) }
 
-func F단일_스레드_모드()         { runtime.GOMAXPROCS(1) }
-func F멀티_스레드_모드()         { runtime.GOMAXPROCS(runtime.NumCPU()) }
-func F최대_스레드_수량() int     { return runtime.GOMAXPROCS(-1) }
-func F최대_스레드_수량_설정(값 int) { runtime.GOMAXPROCS(값) }
+func F멀티_스레드_모드() { runtime.GOMAXPROCS(runtime.NumCPU()) }
+
+func F최대_스레드_수량() int { return runtime.GOMAXPROCS(-1) }
 
 func F단일_스레드_모드임() bool {
 	if runtime.GOMAXPROCS(-1) == 1 {
@@ -730,14 +702,6 @@ func F파일_복사(소스_경로, 복사본_경로 string) (에러 error) {
 	F확인1(복사본_파일.Sync())
 
 	return nil
-}
-
-func F파일_절대경로(파일경로 string) (string, error) {
-	if F파일_없음(파일경로) {
-		return "", New에러("해당 파일이 존재하지 않음.")
-	}
-
-	return filepath.Abs(파일경로)
 }
 
 func F실행파일_검색(파일명 string) (경로 string, 에러 error) {
@@ -860,16 +824,6 @@ func F문자열_삽입(대상_문자열 string, 삽입할_문자열 string, 위�
 	버퍼.WriteString(대상_문자열[위치:])
 
 	return 버퍼.String()
-}
-
-func F문자열_삭제(대상_문자열 string, 삭제할_문자열 string, 삭제할_문자열_모음 ...string) string {
-	삭제할_문자열_모음 = append([]string{삭제할_문자열}, 삭제할_문자열_모음...)
-
-	for _, 문자열 := range 삭제할_문자열_모음 {
-		대상_문자열 = strings.ReplaceAll(대상_문자열, 문자열, "")
-	}
-
-	return 대상_문자열
 }
 
 func F파일에_값_저장(값 any, 파일명 string, 파일_잠금 sync.Locker) (에러 error) {
@@ -1053,28 +1007,8 @@ func F지금() time.Time {
 	return time.Now()
 }
 
-func F1분전() time.Time {
-	return time.Now().Add(-1 * time.Minute)
-}
-
-func F3분전() time.Time {
-	return time.Now().Add(-3 * time.Minute)
-}
-
-func F5분전() time.Time {
-	return time.Now().Add(-5 * time.Minute)
-}
-
-func F10분전() time.Time {
-	return time.Now().Add(-10 * time.Minute)
-}
-
 func F금일() time.Time {
 	return F2일자(time.Now())
-}
-
-func F익일() time.Time {
-	return F금일().AddDate(0, 0, 1)
 }
 
 func F금월() time.Month {
@@ -1085,10 +1019,6 @@ func F금월_1일() time.Time {
 	지금 := time.Now()
 
 	return time.Date(지금.Year(), 지금.Month(), 1, 0, 0, 0, 0, 지금.Location())
-}
-
-func F금월_마지막일() time.Time {
-	return F명월_1일().Add(-1 * P1일)
 }
 
 func F전월(인수_모음 ...time.Month) time.Month {
