@@ -27,10 +27,6 @@ func (s *T1404_관리종목_조회_응답) G헤더_TR데이터() I헤더_TR데�
 	return s.M헤더
 }
 
-func (s *T1404_관리종목_조회_응답) G반복값_TR데이터() I반복값_모음_TR데이터 {
-	return s.M반복값_모음
-}
-
 type T1404_관리종목_조회_응답_헤더 struct {
 	M연속키 string
 }

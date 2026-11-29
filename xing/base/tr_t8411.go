@@ -27,9 +27,6 @@ type T8411_현물_차트_틱_응답 struct {
 }
 
 func (s *T8411_현물_차트_틱_응답) G헤더_TR데이터() I헤더_TR데이터 { return s.M헤더 }
-func (s *T8411_현물_차트_틱_응답) G반복값_TR데이터() I반복값_모음_TR데이터 {
-	return s.M반복값_모음
-}
 
 type T8411_현물_차트_틱_응답_헤더 struct {
 	M종목코드     string
