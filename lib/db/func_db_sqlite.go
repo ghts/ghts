@@ -42,6 +42,7 @@ func DB_SQLite(DSN string) (*sql.DB, error) {
 	db.SetConnMaxLifetime(lb.P1시간)
 
 	if 에러 = db.Ping(); 에러 != nil {
+		db.Close()
 		return nil, 에러
 	}
 
