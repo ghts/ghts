@@ -593,26 +593,6 @@ func F종류(값 any) reflect.Kind {
 	return 자료형.Kind()
 }
 
-func F올바른_주소_문자열(주소 string) bool {
-	const 주소_정규식 = `^tcp://[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+:[0-9]+$`
-	ok, 에러 := regexp.MatchString(주소_정규식, 주소)
-
-	switch {
-	case 에러 != nil:
-		New에러with출력("주소 문자열 검사 중 에러 발생.\n%v", 에러)
-		return false
-	case !ok:
-		New에러with출력("올바른 주소 문자열이 아닙니다.\n%v", 주소)
-		return false
-	}
-
-	return true
-}
-
-func F인터페이스_입력값_검사(값 any) error {
-	return F인터페이스_모음_입력값_검사([]any{값})
-}
-
 func F인터페이스_모음_입력값_검사(값_모음 []any) error {
 	switch len(값_모음) {
 	case 0:
@@ -941,11 +921,6 @@ func CSV읽기(파일명 string, 구분자 rune, 파일_잠금 sync.Locker) (레
 	csv리더.Comma = 구분자
 
 	return csv리더.ReadAll()
-}
-
-// Go루틴이 다른 Go루틴이 실행될 수 있도록 실행우선권을 양보함.
-func F실행권한_양보() {
-	runtime.Gosched()
 }
 
 func F환경변수(키 string) string {
