@@ -2,6 +2,7 @@ package dll32
 
 import (
 	"os"
+	"runtime"
 	"testing"
 
 	lb "github.com/ghts/ghts/lib"
@@ -10,9 +11,9 @@ import (
 )
 
 func TestMain(m *testing.M) {
-	if Go아키텍처 := lb.F환경변수("GOARCH"); Go아키텍처 != "386" {
-		// DLL32 모듈은 32비트 전용. 64비트 호스트에서는 실행 불가하므로 패키지 전체를 스킵한다. (GOARCH=386 go test 로 실행할 것)
-		lb.F문자열_출력("TestMain : GOARCH='%v'. DLL32 테스트는 32비트 전용이므로 건너뜀.", Go아키텍처)
+	if runtime.GOARCH != "386" {
+		// DLL32 모듈은 32비트 전용. 바이너리 아키텍처가 32비트가 아니면 XingAPI.dll(32비트)을 로드할 수 없으므로 패키지 전체를 스킵한다. (GOARCH=386 go test 로 실행할 것)
+		lb.F문자열_출력("TestMain : GOARCH='%v'. DLL32 테스트는 32비트 전용이므로 건너뜀.", runtime.GOARCH)
 		os.Exit(0)
 	} else if !lb.F인터넷에_접속됨() {
 		// 인터넷 미접속 환경에서는 브로커 접속이 불가하므로 패키지 전체를 스킵한다.
