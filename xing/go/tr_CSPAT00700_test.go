@@ -1,13 +1,14 @@
 package xing
 
 import (
+	"testing"
+	"time"
+
 	lb "github.com/ghts/ghts/lib"
 	mt "github.com/ghts/ghts/lib/market_time"
 	"github.com/ghts/ghts/lib/nanomsg"
 	"github.com/ghts/ghts/lib/test_helper"
 	"github.com/ghts/ghts/xing/base"
-	"testing"
-	"time"
 )
 
 func TestCSPAT00700_현물_정정_주문_질의값(t *testing.T) {
@@ -50,7 +51,7 @@ func TestCSPAT00700_현물_정정_주문(t *testing.T) {
 	질의값.M계좌번호 = 계좌번호
 	질의값.M종목코드 = 종목코드
 	질의값.M주문수량 = 수량
-	질의값.M주문단가 = 가격_정상주문 // 시장가 주문 시 가격은 무조건 '0'을 입력해야 함.
+	질의값.M주문단가 = 가격_정상주문
 	질의값.M매도_매수_구분 = lb.P매수
 	질의값.M호가유형 = lb.P호가_지정가
 	질의값.M주문조건 = lb.P주문조건_없음 // 모의투자에서는 IOC, FOK를 사용할 수 없음.
