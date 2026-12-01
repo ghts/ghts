@@ -1,12 +1,13 @@
 package xing
 
 import (
+	"testing"
+
 	lb "github.com/ghts/ghts/lib"
 	mt "github.com/ghts/ghts/lib/market_time"
 	"github.com/ghts/ghts/lib/nanomsg"
 	"github.com/ghts/ghts/lib/test_helper"
 	xt "github.com/ghts/ghts/xing/base"
-	"testing"
 )
 
 // TestF실시간_정보_단순TR_구독_해지 : 종목 코드 없이 RT 코드만으로 전체 시장을 구독/해지하는
@@ -30,7 +31,7 @@ func TestF실시간_정보_단순TR_구독_해지(t *testing.T) {
 		i실시간_정보 := lb.F확인2(바이트_변환_모음.S해석기(xt.F바이트_변환값_해석).G해석값(0))
 
 		if 호가, ok := i실시간_정보.(*xt.S호가_잔량_실시간_정보); ok {
-			th.F테스트_참임(t, 호가.M중간가격 >= 0, 호가.M종목코드)
+			th.F테스트_참임(t, 호가.M중간_가격 >= 0, 호가.M종목코드)
 			return
 		}
 	}

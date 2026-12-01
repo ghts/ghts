@@ -47,3 +47,31 @@ func TestF영업일_기준_전일_당일(t *testing.T) {
 	th.F테스트_같음(t, 당일.Second(), 0)
 	th.F테스트_같음(t, 당일.Nanosecond(), 0)
 }
+
+// f최소_호가_0_제외 : 0(호가 없음)을 제외한 호가 중 가장 작은 호가를 반환한다.
+func f최소_호가_0_제외(호가_모음 []int64) (값 int64, 존재함 bool) {
+	for _, 호가 := range 호가_모음 {
+		if 호가 == 0 {
+			continue
+		} else if !존재함 || 호가 < 값 {
+			값 = 호가
+			존재함 = true
+		}
+	}
+
+	return
+}
+
+// f최대_호가_모음_0_제외 : 0(호가 없음)을 제외한 호가 중 가장 큰 호가를 반환한다.
+func f최대_호가_모음_0_제외(호가_모음 []int64) (값 int64, 존재함 bool) {
+	for _, 호가 := range 호가_모음 {
+		if 호가 == 0 {
+			continue
+		} else if !존재함 || 호가 > 값 {
+			값 = 호가
+			존재함 = true
+		}
+	}
+
+	return
+}

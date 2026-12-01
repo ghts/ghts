@@ -1,12 +1,13 @@
 package xing
 
 import (
+	"testing"
+	"time"
+
 	lb "github.com/ghts/ghts/lib"
 	mt "github.com/ghts/ghts/lib/market_time"
 	"github.com/ghts/ghts/lib/test_helper"
 	xt "github.com/ghts/ghts/xing/base"
-	"testing"
-	"time"
 )
 
 func TestT1906_ETF_LP_호가_조회(t *testing.T) {
@@ -96,8 +97,13 @@ func TestT1906_ETF_LP_호가_조회(t *testing.T) {
 	th.F테스트_참임(t, 값.M저가 <= 값.M현재가)
 
 	if 값.M중간_가격 > 0 {
-		th.F테스트_참임(t, 값.M중간_가격 <= lb.F최소값(값.M매도_호가_모음...))
-		th.F테스트_참임(t, 값.M중간_가격 >= lb.F최대값(값.M매수_호가_모음...))
+		if 최소_매도_호가, 매도_호가_존재함 := f최소_호가_0_제외(값.M매도_호가_모음); 매도_호가_존재함 {
+			th.F테스트_참임(t, 값.M중간_가격 <= 최소_매도_호가)
+		}
+
+		if 최대_매수_호가, 매수_호가_존재함 := f최대_호가_모음_0_제외(값.M매수_호가_모음); 매수_호가_존재함 {
+			th.F테스트_참임(t, 값.M중간_가격 >= 최대_매수_호가)
+		}
 	}
 
 	th.F테스트_참임(t, 값.M매도중간가잔량합계수량 >= 0)

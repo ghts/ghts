@@ -191,32 +191,32 @@ func New코스피_호가_잔량(b []byte) (값 *S호가_잔량_실시간_정보,
 			len(매수호가_모음), len(매수잔량_모음))
 	}
 
-	값.M매도호가_모음 = make([]int64, 0)
-	값.M매도잔량_모음 = make([]int64, 0)
+	값.M매도_호가_모음 = make([]int64, 0)
+	값.M매도_잔량_모음 = make([]int64, 0)
 	for i := range 매도잔량_모음 {
 		if 매도호가_모음[i] == 0 || 매도잔량_모음[i] == 0 {
 			continue
 		}
 
-		값.M매도호가_모음 = append(값.M매도호가_모음, 매도호가_모음[i])
-		값.M매도잔량_모음 = append(값.M매도잔량_모음, 매도잔량_모음[i])
+		값.M매도_호가_모음 = append(값.M매도_호가_모음, 매도호가_모음[i])
+		값.M매도_잔량_모음 = append(값.M매도_잔량_모음, 매도잔량_모음[i])
 	}
 
-	값.M매수호가_모음 = make([]int64, 0)
-	값.M매수잔량_모음 = make([]int64, 0)
+	값.M매수_호가_모음 = make([]int64, 0)
+	값.M매수_잔량_모음 = make([]int64, 0)
 	for i := range 매수잔량_모음 {
 		if 매수호가_모음[i] == 0 || 매수잔량_모음[i] == 0 {
 			continue
 		}
 
-		값.M매수호가_모음 = append(값.M매수호가_모음, 매수호가_모음[i])
-		값.M매수잔량_모음 = append(값.M매수잔량_모음, 매수잔량_모음[i])
+		값.M매수_호가_모음 = append(값.M매수_호가_모음, 매수호가_모음[i])
+		값.M매수_잔량_모음 = append(값.M매수_잔량_모음, 매수잔량_모음[i])
 	}
 
 	값.M매도_총잔량 = lb.F확인2(lb.F2정수64(g.Totofferrem))
 	값.M매수_총잔량 = lb.F확인2(lb.F2정수64(g.Totbidrem))
 
-	값.M중간가격 = lb.F확인2(lb.F2정수64(g.Midprice))
+	값.M중간_가격 = lb.F확인2(lb.F2정수64(g.Midprice))
 	값.M매도중간가잔량합계수량 = lb.F확인2(lb.F2정수64(g.Offermidsumrem))
 	값.M매수중간가잔량합계수량 = lb.F확인2(lb.F2정수64(g.Bidmidsumrem))
 	값.M중간가잔량합계수량 = lb.F확인2(lb.F2정수64(g.Midsumrem))
@@ -317,32 +317,32 @@ func New코스닥_호가_잔량(b []byte) (값 *S호가_잔량_실시간_정보,
 			len(매수호가_모음), len(매수잔량_모음))
 	}
 
-	값.M매도호가_모음 = make([]int64, 0)
-	값.M매도잔량_모음 = make([]int64, 0)
+	값.M매도_호가_모음 = make([]int64, 0)
+	값.M매도_잔량_모음 = make([]int64, 0)
 	for i := range 매도잔량_모음 {
 		if 매도호가_모음[i] == 0 || 매도잔량_모음[i] == 0 {
 			continue
 		}
 
-		값.M매도호가_모음 = append(값.M매도호가_모음, 매도호가_모음[i])
-		값.M매도잔량_모음 = append(값.M매도잔량_모음, 매도잔량_모음[i])
+		값.M매도_호가_모음 = append(값.M매도_호가_모음, 매도호가_모음[i])
+		값.M매도_잔량_모음 = append(값.M매도_잔량_모음, 매도잔량_모음[i])
 	}
 
-	값.M매수호가_모음 = make([]int64, 0)
-	값.M매수잔량_모음 = make([]int64, 0)
+	값.M매수_호가_모음 = make([]int64, 0)
+	값.M매수_잔량_모음 = make([]int64, 0)
 	for i := range 매수잔량_모음 {
 		if 매수호가_모음[i] == 0 || 매수잔량_모음[i] == 0 {
 			continue
 		}
 
-		값.M매수호가_모음 = append(값.M매수호가_모음, 매수호가_모음[i])
-		값.M매수잔량_모음 = append(값.M매수잔량_모음, 매수잔량_모음[i])
+		값.M매수_호가_모음 = append(값.M매수_호가_모음, 매수호가_모음[i])
+		값.M매수_잔량_모음 = append(값.M매수_잔량_모음, 매수잔량_모음[i])
 	}
 
 	값.M매도_총잔량 = lb.F확인2(lb.F2정수64(g.Totofferrem))
 	값.M매수_총잔량 = lb.F확인2(lb.F2정수64(g.Totbidrem))
 
-	값.M중간가격 = lb.F확인2(lb.F2정수64(g.Midprice))
+	값.M중간_가격 = lb.F확인2(lb.F2정수64(g.Midprice))
 	값.M매도중간가잔량합계수량 = lb.F확인2(lb.F2정수64(g.Offermidsumrem))
 	값.M매수중간가잔량합계수량 = lb.F확인2(lb.F2정수64(g.Bidmidsumrem))
 	값.M중간가잔량합계수량 = lb.F확인2(lb.F2정수64(g.Midsumrem))

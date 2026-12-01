@@ -5,9 +5,10 @@ import (
 	"github.com/ghts/ghts/lib/nanomsg"
 	xt "github.com/ghts/ghts/xing/base"
 
+	"testing"
+
 	lb "github.com/ghts/ghts/lib"
 	"github.com/ghts/ghts/lib/test_helper"
-	"testing"
 )
 
 func TestF호가_잔량_실시간_정보(t *testing.T) {
@@ -75,8 +76,16 @@ func TestF호가_잔량_실시간_정보(t *testing.T) {
 			th.F테스트_에러없음(t, F호가_잔량_실시간_정보_해지(종목코드_ETF))
 		}
 
-		th.F테스트_참임(t, 값.M중간가격 <= lb.F최소값(값.M매도호가_모음...))
-		th.F테스트_참임(t, 값.M중간가격 >= lb.F최대값(값.M매수호가_모음...))
+		if 값.M중간_가격 > 0 {
+			if 최소_매도_호가, 매도_호가_존재함 := f최소_호가_0_제외(값.M매도_호가_모음); 매도_호가_존재함 {
+				th.F테스트_참임(t, 값.M중간_가격 <= 최소_매도_호가)
+			}
+
+			if 최대_매수_호가, 매수_호가_존재함 := f최대_호가_모음_0_제외(값.M매수_호가_모음); 매수_호가_존재함 {
+				th.F테스트_참임(t, 값.M중간_가격 >= 최대_매수_호가)
+			}
+		}
+
 		th.F테스트_참임(t, 값.M매도중간가잔량합계수량 >= 0)
 		th.F테스트_참임(t, 값.M매수중간가잔량합계수량 >= 0)
 		th.F테스트_참임(t, 값.M중간가잔량합계수량 == 값.M매도중간가잔량합계수량+값.M매수중간가잔량합계수량)
