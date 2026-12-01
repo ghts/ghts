@@ -3,10 +3,11 @@ package xing
 import (
 	"github.com/ghts/ghts/xing/base"
 
-	lb "github.com/ghts/ghts/lib"
-	"github.com/ghts/ghts/lib/test_helper"
 	"testing"
 	"time"
+
+	lb "github.com/ghts/ghts/lib"
+	"github.com/ghts/ghts/lib/test_helper"
 )
 
 func TestT1102_현물_시세_조회(t *testing.T) {
@@ -215,14 +216,14 @@ func TestT1102_현물_시세_조회(t *testing.T) {
 	}
 
 	th.F테스트_참임(t, lb.F오차율_퍼센트(값.NXT정적VI상한가, 예상_M정적VI상한가) < 10 ||
-		lb.F오차(값.M정적VI상한가, 예상_M정적VI상한가) < 50 ||
+		lb.F오차(값.NXT정적VI상한가, 예상_M정적VI상한가) < 50 ||
 		값.NXT정적VI상한가 == 0,
 		값.NXT정적VI상한가, 예상_M정적VI상한가, lb.F오차율_퍼센트(값.NXT정적VI상한가, 예상_M정적VI상한가))
 
 	th.F테스트_참임(t, lb.F오차율_퍼센트(값.NXT정적VI하한가, 예상_M정적VI하한가) < 10 ||
-		lb.F오차(값.M정적VI하한가, 예상_M정적VI하한가) < 50 ||
+		lb.F오차(값.NXT정적VI하한가, 예상_M정적VI하한가) < 50 ||
 		값.NXT정적VI하한가 == 0,
-		값.NXT정적VI상한가, 예상_M정적VI하한가)
+		값.NXT정적VI하한가, 예상_M정적VI하한가)
 
 	th.F테스트_같음(t, len(값.M거래소별단축코드), 6, 7)
 
