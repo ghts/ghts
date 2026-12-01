@@ -17,7 +17,7 @@ func TestF변수값_자료형_문자열(t *testing.T) {
 func TestF호출경로_포함(t *testing.T) {
 	t.Parallel()
 
-	문자열 := "github.com/ghts/sample.go.go:65:f샘플()\n\nFAIL	github.com/ghts/	23.231s"
+	문자열 := "github.com/ghts/sample.go:65:f샘플()\n\nFAIL	github.com/ghts/	23.231s"
 
 	F테스트_참임(t, f호출경로_포함(문자열))
 }
