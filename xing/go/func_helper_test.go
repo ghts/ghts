@@ -1,9 +1,10 @@
 package xing
 
 import (
-	"github.com/ghts/ghts/lib/test_helper"
 	"testing"
-	"time"
+
+	lb "github.com/ghts/ghts/lib"
+	"github.com/ghts/ghts/lib/test_helper"
 )
 
 func TestF접속됨(t *testing.T) {
@@ -27,11 +28,16 @@ func TestF영업일_기준_전일_당일(t *testing.T) {
 	전일 := F전일()
 	당일 := F당일()
 
-	th.F테스트_다름(t, 전일, time.Time{})
-	th.F테스트_다름(t, 당일, time.Time{})
-	th.F테스트_참임(t, 전일.After(time.Now().AddDate(-1, 0, 0)))
+	기준일 := lb.F금일()
+	for lb.F주말_여부(기준일) || lb.F공휴일_여부(기준일) {
+		기준일 = 기준일.AddDate(0, 0, -1)
+	}
+
+	th.F테스트_거짓임(t, 전일.IsZero())
+	th.F테스트_거짓임(t, 당일.IsZero())
+	th.F테스트_참임(t, 전일.After(기준일.AddDate(0, 0, -8)))
 	th.F테스트_참임(t, 당일.After(전일))
-	th.F테스트_참임(t, 당일.Before(time.Now().AddDate(0, 0, 1)))
+	th.F테스트_참임(t, 당일.Before(기준일.AddDate(0, 0, 1)))
 	th.F테스트_같음(t, 전일.Hour(), 0)
 	th.F테스트_같음(t, 전일.Minute(), 0)
 	th.F테스트_같음(t, 전일.Second(), 0)
