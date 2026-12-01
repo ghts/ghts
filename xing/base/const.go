@@ -1025,7 +1025,7 @@ func (p T재무순위_구분) String() string {
 }
 
 func (p T재무순위_구분) T3341() string {
-	return lb.F2문자열("%x", int(p+1))
+	return lb.F2문자열("%x", int(p))
 }
 
 type T수정구분 uint32
