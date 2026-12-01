@@ -8,64 +8,64 @@ import (
 )
 
 type CSPAQ12200_현물계좌_총평가_응답 struct {
-	M계좌번호             string
-	M계좌명              string
-	M현금주문가능금액         int64
-	M출금가능금액           int64
-	M코스피_금액           int64
-	M코스닥_금액           int64
-	M잔고평가금액           int64
-	M미수금액             int64
-	M예탁자산총액           int64
-	M손익율              float64
-	M투자원금             int64
-	M투자손익금액           int64
-	M신용담보주문금액         int64
-	M예수금              int64
-	D1예수금             int64
-	D2예수금             int64
-	M대용금액             int64
-	M현금미수금액           int64
-	M증거금_현금           int64
-	M증거금_대용           int64
-	M수표_금액            int64
-	M대용주문가능금액         int64
-	M증거금률100퍼센트주문가능금액 int64
-	M증거금률50퍼센트주문가능금액  int64
-	M증거금률35퍼센트주문가능금액  int64
-	M전일매도정산금액         int64
-	M전일매수정산금액         int64
-	M금일매도정산금액         int64
-	M금일매수정산금액         int64
-	D1연체변제소요금액        int64
-	D2연체변제소요금액        int64
-	D1추정인출가능금액        int64
-	D2추정인출가능금액        int64
-	M예탁담보대출금액         int64
-	M신용설정보증금          int64
-	M융자금액             int64
-	M변경후담보비율          float64
-	M원담보금액            int64
-	M부담보금액            int64
-	M소요담보금액           int64
-	M원담보부족금액          int64
-	M담보부족금액           int64
-	M추가담보현금           int64
-	D1주문가능금액          int64
-	M신용이자미납금액         int64
-	M기타대여금액           int64
-	M익일추정반대매매금액       int64
-	M원담보합계금액          int64
-	M신용주문가능금액         int64
-	M부담보합계금액          int64
-	M신용담보금현금          int64
-	M신용담보대용금액         int64
-	M추가신용담보현금         int64
-	M신용담보재사용금액        int64
-	M추가신용담보대용         int64
-	M매도대금담보대출금액       int64
-	M처분제한금액           int64
-	M미수불가주문가능금액       int64
+	M계좌번호 string
+	M계좌명  string
+	//M현금주문가능금액         int64	// M미수불가주문가능금액 사용할 것.
+	M출금가능금액   int64
+	M코스피_금액   int64
+	M코스닥_금액   int64
+	M잔고평가금액   int64
+	M미수금액     int64
+	M예탁자산총액   int64
+	M손익율      float64
+	M투자원금     int64
+	M투자손익금액   int64
+	M신용담보주문금액 int64
+	M예수금      int64
+	D1예수금     int64
+	D2예수금     int64
+	M대용금액     int64
+	M현금미수금액   int64
+	M증거금_현금   int64
+	M증거금_대용   int64
+	M수표_금액    int64
+	M대용주문가능금액 int64
+	//M증거금률100퍼센트주문가능금액 int64	// M미수불가주문가능금액 사용할 것.
+	M증거금률50퍼센트주문가능금액 int64
+	M증거금률35퍼센트주문가능금액 int64
+	M전일매도정산금액        int64
+	M전일매수정산금액        int64
+	M금일매도정산금액        int64
+	M금일매수정산금액        int64
+	D1연체변제소요금액       int64
+	D2연체변제소요금액       int64
+	D1추정인출가능금액       int64
+	D2추정인출가능금액       int64
+	M예탁담보대출금액        int64
+	M신용설정보증금         int64
+	M융자금액            int64
+	M변경후담보비율         float64
+	M원담보금액           int64
+	M부담보금액           int64
+	M소요담보금액          int64
+	M원담보부족금액         int64
+	M담보부족금액          int64
+	M추가담보현금          int64
+	D1주문가능금액         int64
+	M신용이자미납금액        int64
+	M기타대여금액          int64
+	M익일추정반대매매금액      int64
+	M원담보합계금액         int64
+	M신용주문가능금액        int64
+	M부담보합계금액         int64
+	M신용담보금현금         int64
+	M신용담보대용금액        int64
+	M추가신용담보현금        int64
+	M신용담보재사용금액       int64
+	M추가신용담보대용        int64
+	M매도대금담보대출금액      int64
+	M처분제한금액          int64
+	M미수불가주문가능금액      int64
 }
 
 func NewCSPAQ12200InBlock(계좌번호 string, 비밀번호 string) (g *CSPAQ12200InBlock1) {
@@ -95,7 +95,7 @@ func NewCSPAQ12200_현물계좌_총평가_응답(b []byte) (값 *CSPAQ12200_현�
 	값 = new(CSPAQ12200_현물계좌_총평가_응답)
 	값.M계좌번호 = lb.F앞뒤_공백_제거(g1.AcntNo)
 	값.M계좌명 = lb.F확인2(lb.EUC_KR2Go문자열(g2.AcntNm))
-	//값.M현금주문가능금액 = lb.F확인2(lb.F2정수64(g2.MnyOrdAbleAmt))
+	//값.M현금주문가능금액 = lb.F확인2(lb.F2정수64(g2.MnyOrdAbleAmt))	// M미수불가주문가능금액 사용할 것.
 	값.M출금가능금액 = lb.F확인2(lb.F2정수64(g2.MnyoutAbleAmt))
 	값.M코스피_금액 = lb.F확인2(lb.F2정수64(g2.SeOrdAbleAmt))
 	값.M코스닥_금액 = lb.F확인2(lb.F2정수64(g2.KdqOrdAbleAmt))
@@ -115,7 +115,7 @@ func NewCSPAQ12200_현물계좌_총평가_응답(b []byte) (값 *CSPAQ12200_현�
 	값.M증거금_대용 = lb.F확인2(lb.F2정수64(g2.MgnSubst))
 	값.M수표_금액 = lb.F확인2(lb.F2정수64(g2.ChckAmt))
 	값.M대용주문가능금액 = lb.F확인2(lb.F2정수64(g2.SubstOrdAbleAmt))
-	값.M증거금률100퍼센트주문가능금액 = lb.F확인2(lb.F2정수64(g2.MgnRat100pctOrdAbleAmt))
+	//값.M증거금률100퍼센트주문가능금액 = lb.F확인2(lb.F2정수64(g2.MgnRat100pctOrdAbleAmt))	// M미수불가주문가능금액 사용할 것.
 	값.M증거금률35퍼센트주문가능금액 = lb.F확인2(lb.F2정수64(g2.MgnRat35ordAbleAmt))
 	값.M증거금률50퍼센트주문가능금액 = lb.F확인2(lb.F2정수64(g2.MgnRat50ordAbleAmt))
 	값.M전일매도정산금액 = lb.F확인2(lb.F2정수64(g2.PrdaySellAdjstAmt))
