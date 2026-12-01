@@ -3,7 +3,6 @@ package lib
 import (
 	"context"
 	"errors"
-	"github.com/ghts/ghts/lib/test_helper"
 	"math"
 	"net"
 	"os"
@@ -12,6 +11,9 @@ import (
 	"strings"
 	"syscall"
 	"testing"
+	"time"
+
+	"github.com/ghts/ghts/lib/test_helper"
 )
 
 func TestF문자열_검색_복수_정규식(t *testing.T) {
@@ -364,4 +366,92 @@ func Test정상적_접속_실패(t *testing.T) {
 	// 예상 밖 에러 — 호출부 로그 대상이므로 false.
 	th.F테스트_거짓임(t, f정상적_접속_실패(&net.DNSError{Name: "x.invalid", Err: "no such host"}))
 	th.F테스트_거짓임(t, f정상적_접속_실패(errors.New("예상하지 못한 에러")))
+}
+
+// TestF공휴일_여부 : 공휴일 여부 판정.
+func TestF공휴일_여부(t *testing.T) {
+	일자25 := func(월 time.Month, 일 int) time.Time {
+		return time.Date(2025, 월, 일, 0, 0, 0, 0, time.Local)
+	}
+
+	일자26 := func(월 time.Month, 일 int) time.Time {
+		return time.Date(2026, 월, 일, 0, 0, 0, 0, time.Local)
+	}
+
+	일자27 := func(월 time.Month, 일 int) time.Time {
+		return time.Date(2027, 월, 일, 0, 0, 0, 0, time.Local)
+	}
+
+	// 연도 조건 없는 법정 공휴일
+	for _, 기준일 := range []time.Time{
+		일자27(time.January, 1),   // 신정
+		일자27(time.March, 1),     // 삼일절
+		일자27(time.May, 5),       // 어린이 날
+		일자27(time.June, 6),      // 현충일
+		일자27(time.August, 15),   // 광복절
+		일자27(time.October, 3),   // 개천절
+		일자27(time.October, 9),   // 한글날
+		일자27(time.December, 25), // 기독탄신일
+	} {
+		th.F테스트_참임(t, F공휴일_여부(기준일))
+	}
+
+	for _, 기준일 := range []time.Time{
+		일자27(time.April, 1),
+		일자27(time.July, 25),
+		일자27(time.September, 30),
+		일자27(time.November, 25),
+	} {
+		th.F테스트_거짓임(t, F공휴일_여부(기준일))
+	}
+
+	// 연도 조건 공휴일 : 5/1(노동자의 날)·7/17(제헌절)은 2026년에 지정됨. 이전 연도는 휴일이 아님.
+	for _, 기준일 := range []time.Time{
+		일자25(time.May, 1),   // 노동자의 날 지정 이전
+		일자25(time.July, 17), // 제헌절 재지정 이전
+	} {
+		th.F테스트_거짓임(t, F공휴일_여부(기준일))
+	}
+
+	for _, 기준일 := range []time.Time{
+		일자26(time.May, 1),   // 노동자의 날 (2026년부터)
+		일자26(time.July, 17), // 제헌절 (2026년 재지정)
+	} {
+		th.F테스트_참임(t, F공휴일_여부(기준일))
+	}
+
+	// 음력 명절 — 설날, 추석, 부처님 오신 날
+
+	// 설날 연휴 (음력 12월 말일 / 1월 1일 / 1월 2일).
+	for _, 기준일 := range []time.Time{
+		일자26(time.February, 16), // 설날 전날 (음력 12월 말일)
+		일자26(time.February, 17), // 설날 (음력 1/1)
+		일자26(time.February, 18), // 음력 1/2
+	} {
+		th.F테스트_참임(t, F공휴일_여부(기준일))
+	}
+
+	// 추석 연휴 (음력 8월 14~16일).
+	for _, 기준일 := range []time.Time{
+		일자26(time.September, 24), // 추석 전날 (음력 8/14)
+		일자26(time.September, 25), // 추석 (음력 8/15)
+		일자26(time.September, 26), // 추석 다음 날 (음력 8/16)
+	} {
+		th.F테스트_참임(t, F공휴일_여부(기준일))
+	}
+
+	// 부처님 오신 날 (음력 4/8).
+	th.F테스트_참임(t, F공휴일_여부(일자26(time.May, 24)))
+
+	// 음력 명절 윈도우 바로 바깥.
+	for _, 기준일 := range []time.Time{
+		일자26(time.February, 15),  // 설날 연휴 전일
+		일자26(time.February, 19),  // 음력 1/3 (설날 연휴 이후)
+		일자26(time.September, 23), // 음력 8/13 (추석 윈도우 이전)
+		일자26(time.September, 27), // 음력 8/17 (추석 윈도우 이후)
+		일자26(time.May, 23),       // 부처님 오신 날 전일
+		일자26(time.May, 25),       // 부처님 오신 날 다음 날
+	} {
+		th.F테스트_거짓임(t, F공휴일_여부(기준일))
+	}
 }
