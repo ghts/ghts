@@ -217,7 +217,7 @@ func F2문자열(값_모음 ...any) string {
 		[100]byte:
 		바이트_모음 := F2바이트_모음(값)
 
-		바이트_모음 = bytes.TrimPrefix(바이트_모음, []byte("\x00"))
+		바이트_모음 = bytes.TrimLeft(바이트_모음, "\x00")
 		null문자_인덱스 := strings.Index(string(바이트_모음), "\x00")
 
 		if null문자_인덱스 >= 0 {
