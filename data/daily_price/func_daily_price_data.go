@@ -218,7 +218,6 @@ func f일일_가격정보_수집_도우미(db *sql.DB, 종목코드 string, 시�
 	}
 
 	if len(일일_가격정보_슬라이스) == 0 {
-		//fmt.Printf("%v %v len(일일_데이터) == 0", lb.F지금().Format("15:04"), xing.F종목_식별_문자열(종목코드))
 		return
 	}
 
