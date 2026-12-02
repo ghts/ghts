@@ -173,10 +173,9 @@ func TrCSPAQ12300_현물계좌_잔고내역_조회(계좌번호 string, 단가_�
 	return 값_모음, nil
 }
 
-func TrCSPAQ13700_현물계좌_주문체결내역(계좌번호 string, 주문일 time.Time,
-	매도_매수_구분 lb.T매도_매수_구분,
+func TrCSPAQ13700_현물계좌_주문체결내역(계좌번호 string, 주문일 time.Time, 매도_매수_구분 lb.T매도_매수_구분,
 	체결_미체결_구분 xt.T주문_체결_미체결_구분_CSPAQ13700) (값_모음 []*xt.CSPAQ13700_현물계좌_주문체결내역_반복값, 에러 error) {
-	defer lb.S예외처리{M에러: &에러, M에러_실행: func() { 값_모음 = nil }}.S실행()
+	defer lb.S예외처리{M에러: &에러, M에러_실행: func() { 값_모음 = nil }, M출력_숨김: new(true)}.S실행()
 
 	lb.F조건부_패닉(!F계좌번호_존재함(계좌번호), "존재하지 않는 계좌번호 : '%v'", 계좌번호)
 

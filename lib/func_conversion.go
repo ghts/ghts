@@ -3,6 +3,7 @@ package lib
 import (
 	"encoding/gob"
 	"encoding/json"
+	"unicode"
 
 	"golang.org/x/text/encoding/korean"
 
@@ -914,4 +915,50 @@ func F바이트_변환값_해석(바이트_변환값 *S바이트_변환) (해석
 	}
 
 	return nil, New에러with출력("F바이트_변환값_해석() 예상하지 못한 자료형. '%v'\n", 자료형_문자열)
+}
+
+// F숫자_추출 - 문자열에서 숫자만 추출
+func F숫자_추출(값 any) string {
+	var 결과 strings.Builder
+
+	문자열 := F앞뒤_공백_제거(값)
+
+	// 텍스트 뒤에 오는 하이픈을 마이너스 부호로 판단하는 것을 없애기 위해서 문자열 처음에 오는 경우만 음수로 인정.
+	if strings.HasPrefix(문자열, "-") {
+		결과.WriteString("-")
+		문자열 = 문자열[1:]
+	}
+
+	소수점_추가됨 := false // 소수점이 이미 추가되었는지 확인하는 플래그
+
+	for _, 룬 := range 문자열 {
+		switch {
+		case unicode.IsDigit(룬):
+			결과.WriteRune(룬)
+		case 룬 == '.' && !소수점_추가됨:
+			결과.WriteRune(룬)
+			소수점_추가됨 = true
+		}
+	}
+
+	// 예외 처리: "-." 처럼 숫자가 없이 끝난 경우 빈 문자열 반환
+	문자열 = 결과.String()
+	switch 문자열 {
+	case "", "-", ".", "-.":
+		return ""
+	}
+
+	// 불완전한 소수점 앞쪽 보정
+	if strings.HasPrefix(문자열, "-.") {
+		문자열 = "-0" + 문자열[1:]
+	} else if strings.HasPrefix(문자열, ".") {
+		문자열 = "0" + 문자열
+	}
+
+	// 불완전한 소수점 뒤쪽 보정
+	if strings.HasSuffix(문자열, ".") {
+		문자열 += "0"
+	}
+
+	return 문자열
 }

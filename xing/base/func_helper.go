@@ -131,7 +131,8 @@ func F무시해야할_에러_메시지(에러_메시지 string) bool {
 		strings.Contains(에러_메시지, "취소 가능한 수량을 초과하였습니다.") ||
 		strings.Contains(에러_메시지, "주문수량이 매매가능수량을 초과했습니다") ||
 		strings.Contains(에러_메시지, "모의투자 정정주문이 완료 되었습니다.") ||
-		strings.Contains(에러_메시지, "모의투자 취소주문이 완료 되었습니다.")
+		strings.Contains(에러_메시지, "모의투자 취소주문이 완료 되었습니다.") ||
+		strings.Contains(에러_메시지, "모의투자 조회할 내역(자료)이 없습니다.")
 }
 
 func F조건부_지정가_호가_적합성_에러_메시지(에러_메시지 string) bool {
