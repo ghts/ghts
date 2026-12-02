@@ -22,7 +22,7 @@ func (s *CSPAT00600_현물_정상_주문_질의값) String() string {
 	if s.M주문단가 == 0 {
 		return lb.F2문자열("%v %v %v %v주 %v", s.M코드, s.M계좌번호, s.M종목코드, s.M주문수량, s.M매도_매수_구분)
 	} else {
-		return lb.F2문자열("%v %v %v %v원 %v주 %v", s.M코드, s.M계좌번호, s.M종목코드, lb.F정수_쉼표_추가(s.M주문단가), s.M주문수량, s.M매도_매수_구분)
+		return lb.F2문자열("%v %v %v %v원 %v주 %v", s.M코드, s.M계좌번호, s.M종목코드, lb.F2쉼표_구분_문자열(s.M주문단가), s.M주문수량, s.M매도_매수_구분)
 	}
 }
 
