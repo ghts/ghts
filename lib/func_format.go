@@ -7,17 +7,19 @@ import (
 )
 
 func F2쉼표_구분_문자열[T T숫자](값 T) string {
-	switch 확인값 := any(값).(type) {
+	switch 변환값 := any(값).(type) {
 	case float32:
-		return f쉼표_구분_실수(float64(확인값))
+		문자열 := strconv.FormatFloat(float64(변환값), 'f', -1, 32)
+		return f쉼표_구분_실수_문자열(문자열, float64(변환값))
 	case float64:
-		return f쉼표_구분_실수(확인값)
+		문자열 := strconv.FormatFloat(변환값, 'f', -1, 64)
+		return f쉼표_구분_실수_문자열(문자열, 변환값)
 	default: // 정수형(T정수)은 float64를 거치지 않고 직접 처리해서 정밀도 유지.
-		return FormatInt(int64(값), 3, ',')
+		return f쉼표_구분_정수_문자열(int64(값), 3, ',')
 	}
 }
 
-func FormatInt(n int64, groupSize int, grouping byte) string {
+func f쉼표_구분_정수_문자열(n int64, groupSize int, grouping byte) string {
 	if groupSize < 1 {
 		groupSize = 3
 	}
@@ -25,9 +27,9 @@ func FormatInt(n int64, groupSize int, grouping byte) string {
 	return f쉼표_붙이기(strconv.FormatInt(n, 10), groupSize, grouping)
 }
 
-func f쉼표_구분_실수(실수값 float64) string {
+func f쉼표_구분_실수_문자열(문자열 string, 값 float64) string {
 	// 소수점 이하 숫자가 있으면 정수부에만 쉼표를 붙이고 소수점 이하는 그대로 남긴다.
-	if 문자열 := strconv.FormatFloat(실수값, 'f', -1, 64); math.IsNaN(실수값) || math.IsInf(실수값, 0) {
+	if math.IsNaN(값) || math.IsInf(값, 0) {
 		return 문자열 // "NaN", "+Inf", "-Inf" 그대로
 	} else if 정수부, 소수부, 찾음 := strings.Cut(문자열, "."); !찾음 {
 		return f쉼표_붙이기(정수부, 3, ',')
