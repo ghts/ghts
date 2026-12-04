@@ -73,7 +73,7 @@ func TestF2쉼표_구분_문자열(t *testing.T) {
 	}
 }
 
-func TestFormatInt(t *testing.T) {
+func TestF쉼표_구분_정수_문자열(t *testing.T) {
 	t.Parallel()
 
 	테스트_케이스_모음 := []struct {
