@@ -138,10 +138,10 @@ func f시간_성분_같음(t *testing.T, 실제 time.Time, 시, 분, 초, 나노
 	th.F테스트_같음(t, 실제.Nanosecond(), 나노)
 }
 
-// TestF2당일_6자리_시각_공백은_제로값 : 공백 문자열/6자 미만이면 제로값을 반환하고,
+// TestF2당일_시각_공백은_제로값 : 공백 문자열/6자 미만이면 제로값을 반환하고,
 // 그 외에는 HHMMSS[mmm](Xing 시간 필드 포맷) 으로 해석한다. 앞뒤 공백은 제거한다.
 // 특히 6자리(정수 초, 소수 자릿수 없음) 입력은 점 없이 해석되어야 한다.
-func TestF2당일_6자리_시각_공백은_제로값(t *testing.T) {
+func TestF2당일_시각_공백은_제로값(t *testing.T) {
 	f테스트_당일_초기화(t)
 
 	tests := []struct {
@@ -175,8 +175,8 @@ func TestF2당일_6자리_시각_공백은_제로값(t *testing.T) {
 	}
 }
 
-// TestF2당일_6자리_시각 : 공백 문자열/6자 미만이면 panic 하고, 그 외에는 해석한다.
-func TestF2당일_6자리_시각(t *testing.T) {
+// TestF2당일_시각 : 공백 문자열/6자 미만이면 panic 하고, 그 외에는 해석한다.
+func TestF2당일_시각(t *testing.T) {
 	f테스트_당일_초기화(t)
 
 	t.Run("정상_9자리", func(t *testing.T) {
