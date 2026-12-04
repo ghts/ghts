@@ -557,7 +557,7 @@ func TestF숫자_추출(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			결과 := F숫자_추출(tt.입력)
 			if 결과 != tt.기대값 {
-				t.Errorf("cm.F숫자_추출(%q) = %q; 기대값 %q", tt.입력, 결과, tt.기대값)
+				t.Errorf("F숫자_추출(%q) = %q; 기대값 %q", tt.입력, 결과, tt.기대값)
 			}
 		})
 	}
