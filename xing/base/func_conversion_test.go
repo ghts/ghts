@@ -2,12 +2,13 @@ package xt
 
 import (
 	"bytes"
-	lb "github.com/ghts/ghts/lib"
-	"github.com/ghts/ghts/lib/test_helper"
 	"log"
 	"strings"
 	"testing"
 	"time"
+
+	lb "github.com/ghts/ghts/lib"
+	"github.com/ghts/ghts/lib/test_helper"
 )
 
 func TestF바이트_변환값_해석(t *testing.T) {
@@ -161,7 +162,7 @@ func TestF2당일_6자리_시각_공백은_제로값(t *testing.T) {
 
 	for _, testcase := range tests {
 		t.Run(testcase.이름, func(t *testing.T) {
-			실제 := f2당일_6자리_시각_공백은_제로값(testcase.입력)
+			실제 := f2당일_시각_공백은_제로값(testcase.입력)
 
 			if testcase.제로값 {
 				th.F테스트_같음(t, 실제.IsZero(), true)
@@ -179,18 +180,18 @@ func TestF2당일_6자리_시각(t *testing.T) {
 	f테스트_당일_초기화(t)
 
 	t.Run("정상_9자리", func(t *testing.T) {
-		실제 := f2당일_6자리_시각("150405123")
+		실제 := f2당일_시각("150405123")
 		th.F테스트_같음(t, 실제.IsZero(), false)
 		f시간_성분_같음(t, 실제, 15, 4, 5, 123000000)
 	})
 
 	t.Run("앞뒤_공백_제거_후_해석", func(t *testing.T) {
-		실제 := f2당일_6자리_시각("  090000500  ")
+		실제 := f2당일_시각("  090000500  ")
 		f시간_성분_같음(t, 실제, 9, 0, 0, 500000000)
 	})
 
 	// 공백 문자열과 6자 미만은 정상 처리되지 않아야 하므로 panic 한다.
-	th.F테스트_패닉_발생(t, f2당일_6자리_시각, "")
-	th.F테스트_패닉_발생(t, f2당일_6자리_시각, "   ")
-	th.F테스트_패닉_발생(t, f2당일_6자리_시각, "1504")
+	th.F테스트_패닉_발생(t, f2당일_시각, "")
+	th.F테스트_패닉_발생(t, f2당일_시각, "   ")
+	th.F테스트_패닉_발생(t, f2당일_시각, "1504")
 }
