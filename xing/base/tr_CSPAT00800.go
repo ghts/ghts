@@ -11,7 +11,7 @@ import (
 
 type CSPAT00800_현물_취소_주문_응답 struct {
 	M응답1 *CSPAT00800_현물_취소_주문_응답1
-	M응답2 *CSPAT00800_S현물_취소_주문_응답2
+	M응답2 *CSPAT00800_현물_취소_주문_응답2
 }
 
 func (s *CSPAT00800_현물_취소_주문_응답) G응답1() I이중_응답1 { return s.M응답1 }
@@ -36,7 +36,7 @@ type CSPAT00800_현물_취소_주문_응답1 struct {
 
 func (s *CSPAT00800_현물_취소_주문_응답1) G응답1() I이중_응답1 { return s }
 
-type CSPAT00800_S현물_취소_주문_응답2 struct {
+type CSPAT00800_현물_취소_주문_응답2 struct {
 	M레코드_수량    int
 	M주문번호      int64
 	M모_주문번호    int64
@@ -58,7 +58,7 @@ type CSPAT00800_S현물_취소_주문_응답2 struct {
 	M종목명       string
 }
 
-func (s *CSPAT00800_S현물_취소_주문_응답2) G응답2() I이중_응답2 { return s }
+func (s *CSPAT00800_현물_취소_주문_응답2) G응답2() I이중_응답2 { return s }
 
 func NewCSPAT00800InBlock(질의값 *lb.S질의값_취소_주문, 비밀번호 string) (g *CSPAT00800InBlock1) {
 	g = new(CSPAT00800InBlock1)
@@ -113,7 +113,7 @@ func NewCSPAT00800_현물_취소_주문_응답1(b []byte) (s *CSPAT00800_현물_
 	return s, nil
 }
 
-func NewCSPAT00800_현물_취소_주문_응답2(b []byte) (s *CSPAT00800_S현물_취소_주문_응답2, 에러 error) {
+func NewCSPAT00800_현물_취소_주문_응답2(b []byte) (s *CSPAT00800_현물_취소_주문_응답2, 에러 error) {
 	defer lb.S예외처리{M에러: &에러, M에러_실행: func() { s = nil }}.S실행()
 
 	lb.F조건부_패닉(len(b) != SizeCSPAT00800OutBlock2,
@@ -130,7 +130,7 @@ func NewCSPAT00800_현물_취소_주문_응답2(b []byte) (s *CSPAT00800_S현물
 		lb.F바이트_복사_문자열(g.LoanDt[:], "")
 	}
 
-	s = new(CSPAT00800_S현물_취소_주문_응답2)
+	s = new(CSPAT00800_현물_취소_주문_응답2)
 	s.M레코드_수량 = lb.F확인2(lb.F2정수(g.RecCnt))
 	s.M주문번호 = lb.F확인2(lb.F2정수64(g.OrdNo))
 	s.M모_주문번호 = lb.F확인2(lb.F2정수64(g.PrntOrdNo))

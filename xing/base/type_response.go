@@ -65,7 +65,7 @@ func (s *S이중_응답_일반형) G값(TR코드 string) any {
 	case TR현물_취소_주문_CSPAT00800:
 		g := new(CSPAT00800_현물_취소_주문_응답)
 		g.M응답1 = s.M응답1.(*CSPAT00800_현물_취소_주문_응답1)
-		g.M응답2 = s.M응답2.(*CSPAT00800_S현물_취소_주문_응답2)
+		g.M응답2 = s.M응답2.(*CSPAT00800_현물_취소_주문_응답2)
 		return g
 	case TR기업정보_요약_t3320:
 		g := new(T3320_기업정보_요약_응답)
