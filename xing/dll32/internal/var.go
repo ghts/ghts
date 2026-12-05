@@ -56,9 +56,8 @@ var (
 	접속_처리_잠금  sync.Mutex
 	api_호출_잠금 sync.Mutex
 
-	ch로그인 = make(chan bool, 1)
-	Ch질의  = make(chan *lb.S채널_질의, 100)
-	ch콜백  = make(chan lb.I콜백, 100)
+	Ch질의 = make(chan *lb.S채널_질의, 100)
+	ch콜백 = make(chan lb.I콜백, 100)
 
 	수신_도우미_수량 = lb.F최대값(runtime.NumCPU(), 2)
 	콜백_도우미_수량 = lb.F최대값(runtime.NumCPU(), 2)

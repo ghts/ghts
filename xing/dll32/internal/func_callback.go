@@ -337,11 +337,6 @@ func OnLogin(wParam, lParam unsafe.Pointer) {
 			lb.F문자열_출력(버퍼.String())
 		}
 	}
-
-	select {
-	case ch로그인 <- 로그인_성공_여부:
-	default:
-	}
 }
 
 func OnLogout() {
