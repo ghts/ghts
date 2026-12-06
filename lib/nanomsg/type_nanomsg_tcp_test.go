@@ -1,10 +1,11 @@
 package nano
 
 import (
-	lb "github.com/ghts/ghts/lib"
-	"github.com/ghts/ghts/lib/test_helper"
 	"testing"
 	"time"
+
+	lb "github.com/ghts/ghts/lib"
+	"github.com/ghts/ghts/lib/test_helper"
 )
 
 func TestNano소켓_REQ_REP(t *testing.T) {
@@ -27,10 +28,15 @@ func TestNano소켓_REQ_REP(t *testing.T) {
 }
 
 func 서버_REP(t th.I안전한_테스트, 주소 lb.T주소, ch초기화, ch종료 chan lb.T신호) {
-	defer func() { ch종료 <- lb.P신호_종료 }()
-
 	소켓_REP, 에러 := NewNano소켓REP(주소)
-	t.G에러없음(에러)
+	if 에러 != nil {
+		t.G에러없음(에러)
+		ch초기화 <- lb.P신호_초기화
+		ch종료 <- lb.P신호_종료
+		return
+	}
+
+	defer func() { ch종료 <- lb.P신호_종료 }()
 	defer 소켓_REP.Close()
 
 	ch초기화 <- lb.P신호_초기화
@@ -46,10 +52,15 @@ func 서버_REP(t th.I안전한_테스트, 주소 lb.T주소, ch초기화, ch종
 }
 
 func 클라이언트_REQ(t th.I안전한_테스트, 주소 lb.T주소, ch초기화, ch종료 chan lb.T신호) {
-	defer func() { ch종료 <- lb.P신호_종료 }()
-
 	소켓_REQ, 에러 := NewNano소켓REQ(주소)
-	t.G에러없음(에러)
+	if 에러 != nil {
+		t.G에러없음(에러)
+		ch초기화 <- lb.P신호_초기화
+		ch종료 <- lb.P신호_종료
+		return
+	}
+
+	defer func() { ch종료 <- lb.P신호_종료 }()
 	defer 소켓_REQ.Close()
 
 	ch초기화 <- lb.P신호_초기화
@@ -88,10 +99,15 @@ func TestNano소켓_PUB_SUB(t *testing.T) {
 }
 
 func 서버_PUB(t th.I안전한_테스트, 주소 lb.T주소, ch초기화, ch중지, ch종료 chan lb.T신호) {
-	defer func() { ch종료 <- lb.P신호_종료 }()
-
 	소켓_PUB, 에러 := NewNano소켓PUB(주소)
-	t.G에러없음(에러)
+	if 에러 != nil {
+		t.G에러없음(에러)
+		ch초기화 <- lb.P신호_OK
+		ch종료 <- lb.P신호_종료
+		return
+	}
+
+	defer func() { ch종료 <- lb.P신호_종료 }()
 	defer 소켓_PUB.Close()
 
 	ch초기화 <- lb.P신호_OK
@@ -108,10 +124,14 @@ func 서버_PUB(t th.I안전한_테스트, 주소 lb.T주소, ch초기화, ch중
 }
 
 func 클라이언트_SUB(t th.I안전한_테스트, 주소 lb.T주소, ch종료 chan lb.T신호) {
-	defer func() { ch종료 <- lb.P신호_종료 }()
-
 	소켓_SUB, 에러 := NewNano소켓SUB(주소)
-	t.G에러없음(에러)
+	if 에러 != nil {
+		t.G에러없음(에러)
+		ch종료 <- lb.P신호_종료
+		return
+	}
+
+	defer func() { ch종료 <- lb.P신호_종료 }()
 	defer 소켓_SUB.Close()
 
 	바이트_변환_모음, 에러 := 소켓_SUB.G수신()
@@ -143,10 +163,15 @@ func TestNano소켓_PUSH_PULL(t *testing.T) {
 }
 
 func 서버_PULL(t th.I안전한_테스트, 주소 lb.T주소, ch초기화, ch종료 chan lb.T신호) {
-	defer func() { ch종료 <- lb.P신호_종료 }()
-
 	소켓_PULL, 에러 := NewNano소켓PULL(주소)
-	t.G에러없음(에러)
+	if 에러 != nil {
+		t.G에러없음(에러)
+		ch초기화 <- lb.P신호_초기화
+		ch종료 <- lb.P신호_종료
+		return
+	}
+
+	defer func() { ch종료 <- lb.P신호_종료 }()
 	defer 소켓_PULL.Close()
 
 	ch초기화 <- lb.P신호_초기화
@@ -162,10 +187,15 @@ func 서버_PULL(t th.I안전한_테스트, 주소 lb.T주소, ch초기화, ch�
 }
 
 func 클라이언트_PUSH(t th.I안전한_테스트, 주소 lb.T주소, ch초기화, ch종료 chan lb.T신호) {
-	defer func() { ch종료 <- lb.P신호_종료 }()
-
 	소켓_PUSH, 에러 := NewNano소켓PUSH(주소)
-	t.G에러없음(에러)
+	if 에러 != nil {
+		t.G에러없음(에러)
+		ch초기화 <- lb.P신호_초기화
+		ch종료 <- lb.P신호_종료
+		return
+	}
+
+	defer func() { ch종료 <- lb.P신호_종료 }()
 	defer 소켓_PUSH.Close()
 
 	ch초기화 <- lb.P신호_초기화
@@ -198,10 +228,15 @@ func TestNano소켓_PAIR(t *testing.T) {
 }
 
 func 서버_PAIR(t th.I안전한_테스트, 주소 lb.T주소, ch초기화, ch종료 chan lb.T신호) {
-	defer func() { ch종료 <- lb.P신호_종료 }()
-
 	소켓_PAIR, 에러 := NewNano소켓PAIR서버(주소)
-	t.G에러없음(에러)
+	if 에러 != nil {
+		t.G에러없음(에러)
+		ch초기화 <- lb.P신호_초기화
+		ch종료 <- lb.P신호_종료
+		return
+	}
+
+	defer func() { ch종료 <- lb.P신호_종료 }()
 	defer 소켓_PAIR.Close()
 
 	ch초기화 <- lb.P신호_초기화
@@ -219,10 +254,15 @@ func 서버_PAIR(t th.I안전한_테스트, 주소 lb.T주소, ch초기화, ch�
 }
 
 func 클라이언트_PAIR(t th.I안전한_테스트, 주소 lb.T주소, ch초기화, ch종료 chan lb.T신호) {
-	defer func() { ch종료 <- lb.P신호_종료 }()
-
 	소켓_PAIR, 에러 := NewNano소켓PAIR클라이언트(주소)
-	t.G에러없음(에러)
+	if 에러 != nil {
+		t.G에러없음(에러)
+		ch초기화 <- lb.P신호_초기화
+		ch종료 <- lb.P신호_종료
+		return
+	}
+
+	defer func() { ch종료 <- lb.P신호_종료 }()
 	defer 소켓_PAIR.Close()
 
 	ch초기화 <- lb.P신호_초기화

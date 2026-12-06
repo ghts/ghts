@@ -1,11 +1,12 @@
 package dll32
 
 import (
+	"testing"
+
 	lb "github.com/ghts/ghts/lib"
 	"github.com/ghts/ghts/lib/nanomsg"
 	"github.com/ghts/ghts/lib/test_helper"
 	xt "github.com/ghts/ghts/xing/base"
-	"testing"
 )
 
 func TestF접속됨(t *testing.T) {
@@ -14,7 +15,9 @@ func TestF접속됨(t *testing.T) {
 	}
 
 	소켓REQ, 에러 := nano.NewNano소켓REQ(xt.F주소_DLL32(), lb.P10초)
-	th.F테스트_에러없음(t, 에러)
+	if 에러 != nil {
+		t.Fatalf("TestF접속됨 : 소켓 생성 실패\n%v", 에러)
+	}
 
 	defer 소켓REQ.Close()
 
