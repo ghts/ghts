@@ -3,7 +3,6 @@ package xt
 import (
 	"bytes"
 	"encoding/binary"
-	"strings"
 	"time"
 
 	lb "github.com/ghts/ghts/lib"
@@ -226,8 +225,6 @@ func NewCSPAQ13700_현물계좌_주문체결내역_반복값_모음(b []byte) (�
 		값.M주문시각 = f2당일_시각(g.OrdTime)
 		값.M운용지시번호 = lb.F2문자열(g.OpDrtnNo)
 		값.M주문자ID = lb.F2문자열(g.OdrrId)
-
-		값.M종목코드 = strings.TrimPrefix(값.M종목코드, "A")
 
 		return 값
 	}

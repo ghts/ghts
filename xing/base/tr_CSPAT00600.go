@@ -3,7 +3,6 @@ package xt
 import (
 	"bytes"
 	"encoding/binary"
-	"strings"
 	"time"
 
 	lb "github.com/ghts/ghts/lib"
@@ -204,8 +203,6 @@ func NewCSPAT00600_현물_정상_주문_응답2(b []byte) (s *CSPAT00600_현물_
 	s.M재사용_주문금액 = lb.F확인2(lb.F2정수64(g.RuseOrdAmt))
 	s.M계좌명 = lb.F앞뒤_공백_제거(g.AcntNm)
 	s.M종목명 = lb.F앞뒤_공백_제거(g.IsuNm)
-
-	s.M종목코드 = strings.TrimPrefix(s.M종목코드, "A")
 
 	return s, nil
 }

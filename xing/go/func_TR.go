@@ -144,11 +144,9 @@ func TrCSPAQ12300_현물계좌_잔고내역_조회(계좌번호 string, 단가_�
 		수신값 := lb.F확인2(F질의_단일TR[xt.CSPAQ12300_현물계좌_잔고내역_응답](질의값))
 
 		for _, 반복값 := range 수신값.M반복값_모음 {
-			if strings.TrimSpace(반복값.M종목코드) == "" {
+			반복값.M종목코드 = trade.F종목코드_보정(반복값.M종목코드)
+			if 반복값.M종목코드 == "" {
 				continue
-			} else if strings.HasPrefix(반복값.M종목코드, "Q") ||
-				strings.HasPrefix(반복값.M종목코드, "A") {
-				반복값.M종목코드 = 반복값.M종목코드[1:]
 			}
 
 			값_모음[반복값.M종목코드] = 반복값

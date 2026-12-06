@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"encoding/binary"
 	"strconv"
-	"strings"
 	"time"
 
 	lb "github.com/ghts/ghts/lib"
@@ -148,10 +147,6 @@ func NewT0425_현물_체결_미체결_조회_응답_반복값_모음(b []byte) (
 		값.M신용_구분 = T신용_구분_t0425(lb.F확인2(lb.F2정수64(g.Singb)))
 		값.M대출_일자 = lb.F2포맷된_일자_단순형_공백은_초기값("20060102", g.Loandt)
 		값.M거래소_구분 = F2거래소_구분(lb.F2문자열(g.Exchname))
-
-		if len(값.M종목코드) == 7 && strings.HasPrefix(값.M종목코드, "A") {
-			값.M종목코드 = 값.M종목코드[1:]
-		}
 
 		return 값
 	}
