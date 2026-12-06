@@ -102,14 +102,24 @@ func DLL32_소스_코드_화일_경로() string {
 func DLL32_빌드() error {
 	if lb.F파일_없음(DLL32_소스_코드_화일_경로()) {
 		return nil // 컴파일 준비되어 있지 않으면 이미 존재하는 실행 화일 그대로 사용.
-	} else if lb.F파일_존재함(DLL32_실행_화일_경로()) {
-		os.Remove(DLL32_실행_화일_경로()) // 컴파일 준비되어 있으면 기존 실행 파일 삭제 후 재생성
 	}
 
-	명령어 := exec.Command("go", "build", "-o", "dll32_xing.exe", "github.com/ghts/ghts/xing/dll32")
+	// 빌드 실패 시 기존 실행 화일이 유실되지 않도록
+	// 임시 화일로 빌드한 뒤 성공 시에만 os.Rename으로 원자적 교체한다.
+	임시_화일_경로 := DLL32_실행_화일_경로() + ".tmp"
+
+	명령어 := exec.Command("go", "build", "-o", 임시_화일_경로, "github.com/ghts/ghts/xing/dll32")
 	명령어.Env = append(os.Environ(), "GOARCH=386", "CGO_ENABLED=0")
 
-	return 명령어.Run()
+	if 에러 := 명령어.Run(); 에러 != nil {
+		os.Remove(임시_화일_경로) // 빌드 실패하면 임시 화일 삭제. (정리 실패는 무시).
+		return 에러
+	} else if 에러 = os.Rename(임시_화일_경로, DLL32_실행_화일_경로()); 에러 != nil {
+		os.Remove(임시_화일_경로) // 임시 화일 정리(정리 실패는 무시).
+		return lb.New에러("빌드된 임시 실행 화일을 '%v'로 교체 실패 : '%v'", DLL32_실행_화일_경로(), 에러)
+	}
+
+	return nil
 }
 
 func F접속_로그인() (에러 error) {
