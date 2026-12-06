@@ -1,10 +1,11 @@
 package xing
 
 import (
-	lb "github.com/ghts/ghts/lib"
-	"github.com/ghts/ghts/lib/test_helper"
-	xt "github.com/ghts/ghts/xing/base"
 	"testing"
+
+	lb "github.com/ghts/ghts/lib"
+	th "github.com/ghts/ghts/lib/test_helper"
+	xt "github.com/ghts/ghts/xing/base"
 )
 
 func TestT8436_주식종목_조회(t *testing.T) {

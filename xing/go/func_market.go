@@ -155,8 +155,10 @@ func new종목_정보_저장소(종목_정보_모음 []*xt.T8436_현물_종목�
 			// PASS. 코드 검사 통과를 위해서 default문 추가.
 		}
 
+		// 미분류(Unknown)는 '펀드'임.
 		switch s.M증권그룹 {
-		case xt.P증권그룹_예탁증서,
+		case xt.P증권그룹_Unknown,
+			xt.P증권그룹_예탁증서,
 			xt.P증권그룹_증권투자회사_뮤추얼펀드,
 			xt.P증권그룹_Reits종목,
 			xt.P증권그룹_선박투자회사,
@@ -294,14 +296,14 @@ func F코스닥_종목_여부(종목코드 string) bool {
 	return 존재함
 }
 
+// ETF_ETN_종목_여부 : 종목이 ETF 또는 ETN인지 여부.
+// 1차적으로 T8436 시장구분(ETF/ETN)으로 판단하며, 종목명은 2차 안전 장치이다.
 func ETF_ETN_종목_여부(종목코드 string) bool {
 	정보 := f종목_정보()
 	if 정보 != nil {
 		if _, 존재함 := 정보.M맵_ETF[trade.F종목코드_보정(종목코드)]; 존재함 {
 			return true
-		}
-
-		if _, 존재함 := 정보.M맵_ETN[trade.F종목코드_보정(종목코드)]; 존재함 {
+		} else if _, 존재함 = 정보.M맵_ETN[trade.F종목코드_보정(종목코드)]; 존재함 {
 			return true
 		}
 	}
@@ -317,10 +319,8 @@ func ETF_ETN_종목_여부(종목코드 string) bool {
 		strings.Contains(종목.G이름(), "ETN"),
 		strings.HasPrefix(종목.G이름(), "KODEX "),
 		strings.HasPrefix(종목.G이름(), "TIGER "),
-		strings.HasPrefix(종목.G이름(), "KOSEF "),
 		strings.HasPrefix(종목.G이름(), "1Q "),
 		strings.HasPrefix(종목.G이름(), "ACE "),
-		strings.HasPrefix(종목.G이름(), "ARIRANG "),
 		strings.HasPrefix(종목.G이름(), "BNK "),
 		strings.HasPrefix(종목.G이름(), "DAISHIN "),
 		strings.HasPrefix(종목.G이름(), "DS "),
@@ -328,8 +328,8 @@ func ETF_ETN_종목_여부(종목코드 string) bool {
 		strings.HasPrefix(종목.G이름(), "HANARO "),
 		strings.HasPrefix(종목.G이름(), "HK "),
 		strings.HasPrefix(종목.G이름(), "IBK "),
-		strings.HasPrefix(종목.G이름(), "KBSTAR "),
-		strings.HasPrefix(종목.G이름(), "KINDEX "),
+		strings.HasPrefix(종목.G이름(), "KB "),
+		strings.HasPrefix(종목.G이름(), "KCGI "),
 		strings.HasPrefix(종목.G이름(), "KIWOOM "),
 		strings.HasPrefix(종목.G이름(), "KoAct "),
 		strings.HasPrefix(종목.G이름(), "MIDAS "),
@@ -350,7 +350,9 @@ func ETF_ETN_종목_여부(종목코드 string) bool {
 		strings.HasPrefix(종목.G이름(), "메리츠 "),
 		strings.HasPrefix(종목.G이름(), "미래에셋 "),
 		strings.HasPrefix(종목.G이름(), "아이엠에셋 "),
+		strings.HasPrefix(종목.G이름(), "에셋플러스 "),
 		strings.HasPrefix(종목.G이름(), "키움 "),
+		strings.HasPrefix(종목.G이름(), "신한 "),
 		strings.HasPrefix(종목.G이름(), "하나 "),
 		strings.HasPrefix(종목.G이름(), "한투 "):
 		return true
@@ -453,19 +455,18 @@ var v지주회사_종목_코드 = map[string]struct{}{
 func F지주회사_종목_여부(종목코드 string) bool {
 	종목코드 = trade.F종목코드_보정(종목코드)
 
-	if _, 존재함 := v지주회사_종목_코드[종목코드]; 존재함 {
-		return true
-	}
-
-	종목명, 에러 := F종목명by코드(종목코드)
-	if 에러 != nil {
+	if ETF_ETN_종목_여부(종목코드) {
 		return false
+	} else if _, 존재함 := v지주회사_종목_코드[종목코드]; 존재함 {
+		return true
+	} else if 종목명, 에러 := F종목명by코드(종목코드); 에러 != nil {
+		return false
+	} else {
+		종목명 = f종목명_우선주_접미_제거(종목명)
+
+		return strings.HasSuffix(종목명, "홀딩스") ||
+			strings.HasSuffix(종목명, "지주")
 	}
-
-	종목명 = f종목명_우선주_접미_제거(종목명)
-
-	return strings.HasSuffix(종목명, "홀딩스") ||
-		strings.HasSuffix(종목명, "지주")
 }
 
 // r우선주_접미 : 우선주 종목명 접미(…우, …1우, …2우B 등).
@@ -522,8 +523,37 @@ func f종목명_우선주_접미_제거(종목명 string) string {
 func F금융사_종목_여부(종목코드 string) bool {
 	종목코드 = trade.F종목코드_보정(종목코드)
 
-	if _, 존재함 := v금융사_종목_코드[종목코드]; 존재함 {
+	if ETF_ETN_종목_여부(종목코드) {
+		return false
+	} else if _, 존재함 := v금융사_종목_코드[종목코드]; 존재함 {
 		return true
+	} else if 종목명, 에러 := F종목명by코드(종목코드); 에러 != nil {
+		return false
+	} else {
+		종목명 = f종목명_우선주_접미_제거(종목명)
+
+		return strings.Contains(종목명, "금융") ||
+			strings.HasSuffix(종목명, "은행") ||
+			strings.Contains(종목명, "저축") ||
+			strings.HasSuffix(종목명, "증권") ||
+			strings.HasSuffix(종목명, "카드") ||
+			strings.Contains(종목명, "보험") ||
+			strings.HasSuffix(종목명, "생명") ||
+			strings.Contains(종목명, "손해") ||
+			strings.Contains(종목명, "화재") ||
+			strings.Contains(종목명, "캐피탈")
+	}
+}
+
+// F특수_종목_여부 : 주식 아닌 특수 종목 여부.
+// T8436 증권그룹(예탁증서/리츠/스팩/펀드/미분류 등)과 종목명으로 판별한다.
+func F특수_종목_여부(종목코드 string) bool {
+	종목코드 = trade.F종목코드_보정(종목코드)
+
+	if 정보 := f종목_정보(); 정보 != nil {
+		if _, 존재함 := 정보.M특수_맵[종목코드]; 존재함 {
+			return true
+		}
 	}
 
 	종목명, 에러 := F종목명by코드(종목코드)
@@ -531,53 +561,31 @@ func F금융사_종목_여부(종목코드 string) bool {
 		return false
 	}
 
-	종목명 = f종목명_우선주_접미_제거(종목명)
-
-	return strings.Contains(종목명, "금융") ||
-		strings.HasSuffix(종목명, "은행") ||
-		strings.Contains(종목명, "저축") ||
-		strings.HasSuffix(종목명, "증권") ||
-		strings.HasSuffix(종목명, "카드") ||
-		strings.Contains(종목명, "보험") ||
-		strings.HasSuffix(종목명, "생명") ||
-		strings.Contains(종목명, "손해") ||
-		strings.Contains(종목명, "화재") ||
-		strings.Contains(종목명, "캐피탈")
-}
-
-func F특수_종목_여부(종목코드 string) bool {
-	if 정보 := f종목_정보(); 정보 != nil {
-		if _, 존재함 := 정보.M특수_맵[종목코드]; 존재함 {
-			return true
-		}
-	}
-
-	종목, 에러 := F종목by코드(종목코드)
-	if 에러 != nil {
-		return false
-	}
-
-	종목명 := 종목.G이름()
+	필터된_종목명 := f종목명_우선주_접미_제거(종목명)
 
 	switch {
-	case strings.Contains(종목명, "리츠"),
-		strings.Contains(종목명, "스팩"),
-		strings.Contains(종목명, "SPAC"),
-		strings.Contains(종목명, "하이골드"),
-		strings.Contains(종목명, "1호"),
-		strings.Contains(종목명, "2호"),
-		strings.Contains(종목명, "3호"),
-		strings.Contains(종목명, "4호"),
-		strings.Contains(종목명, "5호"),
-		strings.Contains(종목명, "6호"),
-		strings.Contains(종목명, "7호"),
-		strings.Contains(종목명, "8호"),
-		strings.Contains(종목명, "9호"),
-		strings.Contains(종목명, "10호"),
-		strings.HasSuffix(종목명, "우"),
+	// 키워드 대조는 본 종목명으로 수행한다.
+	case strings.Contains(필터된_종목명, "리츠"),
+		strings.Contains(필터된_종목명, "스팩"),
+		strings.Contains(필터된_종목명, "SPAC"),
+		strings.Contains(필터된_종목명, "하이골드"),
+		strings.Contains(필터된_종목명, "1호"),
+		strings.Contains(필터된_종목명, "2호"),
+		strings.Contains(필터된_종목명, "3호"),
+		strings.Contains(필터된_종목명, "4호"),
+		strings.Contains(필터된_종목명, "5호"),
+		strings.Contains(필터된_종목명, "6호"),
+		strings.Contains(필터된_종목명, "7호"),
+		strings.Contains(필터된_종목명, "8호"),
+		strings.Contains(필터된_종목명, "9호"),
+		strings.Contains(필터된_종목명, "10호"),
+		strings.Contains(필터된_종목명, "전환"):
+		return true
+
+	// 접미 대조는 원본 종목명으로 수행한다. (우선주 접미가 판별 신호)
+	case strings.HasSuffix(종목명, "우"),
 		strings.HasSuffix(종목명, "B"),
 		strings.HasSuffix(종목명, "C"),
-		strings.Contains(종목명, "전환"),
 		strings.HasSuffix(종목명, "1"),
 		strings.HasSuffix(종목명, "2"),
 		strings.HasSuffix(종목명, "3"),
