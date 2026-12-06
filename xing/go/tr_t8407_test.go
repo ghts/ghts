@@ -4,12 +4,13 @@ import (
 	lb "github.com/ghts/ghts/lib"
 	"github.com/ghts/ghts/lib/test_helper"
 	xt "github.com/ghts/ghts/xing/base"
+	"math/rand"
 	"testing"
 )
 
 func TestT8407_F현물_멀티_현재가_조회(t *testing.T) {
 	종목_모음 := lb.F샘플_종목_모음_전체()
-	lb.F임의값_생성기().Shuffle(len(종목_모음), func(i, j int) { 종목_모음[i], 종목_모음[j] = 종목_모음[j], 종목_모음[i] })
+	rand.Shuffle(len(종목_모음), func(i, j int) { 종목_모음[i], 종목_모음[j] = 종목_모음[j], 종목_모음[i] })
 
 	종목코드_모음 := make([]string, 0, 110)
 	for _, 종목 := range 종목_모음[:lb.F임의_범위_이내_정수값(40, 110)] {

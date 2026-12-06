@@ -10,10 +10,6 @@ import (
 	"time"
 )
 
-func F임의값_생성기() *rand.Rand {
-	return rand.New(rand.NewSource(time.Now().UnixNano() + rand.Int63()))
-}
-
 func F임의_참거짓() bool {
 	return F임의_범위_이내_정수값(0, 1) == 0
 }
@@ -43,14 +39,13 @@ func F임의_범위_이내_정수값(값1, 값2 int) int {
 	F조건부_패닉(폭 < 0 || 폭 == math.MaxInt, "범위 폭 오버플로. 최소값 : %v, 최대값 : %v", 최소값, 최대값)
 
 	// Intn(폭+1)은 [0, 폭]을 균등하게 반환하므로 두 끝값 모두 포함됨.
-	return 최소값 + F임의값_생성기().Intn(폭+1)
+	return 최소값 + rand.Intn(폭+1)
 }
 
 func F임의_범위_이내_정수64값(최소값, 최대값 int64) int64 {
 	F조건부_패닉(최소값 > 최대값, "최소값이 최대값보다 큽니다. 최소값 : %v, 최대값 : %v", 최소값, 최대값)
 
-	추가값_비율 := F임의값_생성기().Float64()
-	//추가값_비율 := rand.Float64()
+	추가값_비율 := rand.Float64()
 	추가값 := int64(추가값_비율 * float64(최대값-최소값))
 
 	return 최소값 + 추가값
@@ -63,7 +58,7 @@ func F임의_시각() time.Time {
 	시 := F임의_범위_이내_정수값(0, 23)
 	분 := F임의_범위_이내_정수값(0, 59)
 	초 := F임의_범위_이내_정수값(0, 59)
-	나노초 := F임의값_생성기().Intn(1000000000)
+	나노초 := rand.Intn(1000000000)
 
 	return time.Date(연도, 월, 일, 시, 분, 초, 나노초, P한국)
 }
@@ -100,15 +95,10 @@ type s샘플_구조체_1 struct {
 //
 //goland:noinspection GoExportedFuncWithUnexportedType
 func F샘플_구조체_1() s샘플_구조체_1 {
-	r := F임의값_생성기()
-
 	s := s샘플_구조체_1{}
-	s.M정수 = r.Int()
-	s.M정수64 = r.Int63()
-	s.M실수64 = r.Float64()
-	//s.M정수 = rand.Int()
-	//s.M정수64 = rand.Int64()
-	//s.M실수64 = rand.Float64()
+	s.M정수 = rand.Int()
+	s.M정수64 = rand.Int63()
+	s.M실수64 = rand.Float64()
 	s.M참거짓 = F임의_참거짓()
 	s.M문자열 = F임의_문자열(5, 100)
 
@@ -125,25 +115,18 @@ type s샘플_구조체_2 struct {
 //
 //goland:noinspection GoExportedFuncWithUnexportedType
 func F샘플_구조체_2() s샘플_구조체_2 {
-	r := F임의값_생성기()
-
 	s := s샘플_구조체_2{}
 	s.M슬라이스 = []string{F임의_문자열(3, 5), F임의_문자열(3, 5)}
 	s.M맵 = map[string]int{
-		F임의_문자열(5, 10): r.Int(),
-		F임의_문자열(5, 10): r.Int(),
-		F임의_문자열(5, 10): r.Int()}
-	//F임의_문자열(5, 10): rand.Int(),
-	//F임의_문자열(5, 10): rand.Int(),
-	//F임의_문자열(5, 10): rand.Int()}
+		F임의_문자열(5, 10): rand.Int(),
+		F임의_문자열(5, 10): rand.Int(),
+		F임의_문자열(5, 10): rand.Int()}
 	s.M구조체 = F샘플_구조체_1()
 
 	return s
 }
 
 func f테스트용_안전한_전달값_모음() []any {
-	r := F임의값_생성기()
-
 	바이트_전송값_1 := F확인2(New바이트_변환(P변환형식_기본값, F샘플_구조체_1()))
 	F조건부_패닉(바이트_전송값_1 == nil, "바이트_전송값 변환값이 nil임")
 
@@ -151,10 +134,10 @@ func f테스트용_안전한_전달값_모음() []any {
 	F조건부_패닉(바이트_전송값_2 == nil, "바이트_전송값 변환값이 nil임")
 
 	안전한_전달값_모음 := []any{
-		r.Int(), uint(r.Int()), uintptr(r.Int()),
-		int8(r.Intn(127)), int16(r.Intn(127)), r.Int31(), r.Int63(),
-		uint8(r.Intn(127)), uint16(r.Intn(127)), uint32(r.Int31()), uint64(r.Int63()),
-		r.Float32(), r.Float64(), F임의_참거짓(),
+		rand.Int(), uint(rand.Int()), uintptr(rand.Int()),
+		int8(rand.Intn(127)), int16(rand.Intn(127)), rand.Int31(), rand.Int63(),
+		uint8(rand.Intn(127)), uint16(rand.Intn(127)), uint32(rand.Int31()), uint64(rand.Int63()),
+		rand.Float32(), rand.Float64(), F임의_참거짓(),
 		F임의_문자열(5, 10), []byte(F임의_문자열(5, 10)),
 		make(chan S비어있음), func() {},
 		nil, errors.New(F임의_문자열(5, 10)), F임의_시각(),
@@ -163,7 +146,7 @@ func f테스트용_안전한_전달값_모음() []any {
 
 	인터페이스_모음 := make([]any, 10)
 	for i := range 인터페이스_모음 {
-		인터페이스_모음[i] = 안전한_전달값_모음[r.Intn(len(안전한_전달값_모음))]
+		인터페이스_모음[i] = 안전한_전달값_모음[rand.Intn(len(안전한_전달값_모음))]
 	}
 
 	안전한_전달값_모음 = append(안전한_전달값_모음, 인터페이스_모음)
@@ -172,25 +155,20 @@ func f테스트용_안전한_전달값_모음() []any {
 }
 
 func f테스트용_위험한_전달값_모음() []any {
-	r := F임의값_생성기()
-
 	구조체_1 := F샘플_구조체_1()
 	구조체_2 := F샘플_구조체_2()
 
-	분모 := r.Int63()
+	분모 := rand.Int63()
 	for 분모 == 0 {
-		분모 = r.Int63()
+		분모 = rand.Int63()
 	}
 
 	return []any{
 		구조체_1, &구조체_1,
 		구조체_2, &구조체_2,
-		big.NewInt(r.Int63()),
-		big.NewRat(r.Int63(), 분모),
-		big.NewFloat(r.Float64())}
-	//big.NewInt(rand.Int64()),
-	//big.NewRat(rand.Int64(), rand.Int64()),
-	//big.NewFloat(rand.Float64())}
+		big.NewInt(rand.Int63()),
+		big.NewRat(rand.Int63(), 분모),
+		big.NewFloat(rand.Float64())}
 }
 
 func f테스트용_변환가능한_전달값_모음() []any {
@@ -226,7 +204,7 @@ func f테스트용_변환형식_모음() []T변환 {
 func F임의_변환_형식() T변환 {
 	변환형식_모음 := []T변환{JSON, GOB}
 
-	return 변환형식_모음[F임의값_생성기().Intn(len(변환형식_모음))]
+	return 변환형식_모음[rand.Intn(len(변환형식_모음))]
 }
 
 func F임의_샘플_종목() *S종목 {

@@ -279,12 +279,10 @@ func TestEUC_KR2Go문자열_잘린_마지막_바이트_제거(t *testing.T) {
 func TestF인코딩_디코딩(t *testing.T) {
 	변환형식_모음 := []T변환{GOB, JSON}
 
-	r := F임의값_생성기()
-
 	값_모음 := []any{
-		r.Int(), r.Int63(), r.Float64(), F임의_참거짓(),
+		rand.Int(), rand.Int63(), rand.Float64(), F임의_참거짓(),
 		F임의_문자열(5, 100), []string{"test1", "test2"}, F임의_시각(),
-		[]int{r.Int(), r.Int(), r.Int()}}
+		[]int{rand.Int(), rand.Int(), rand.Int()}}
 
 	for _, 변환형식 := range 변환형식_모음 {
 		for _, 값1 := range 값_모음 {
