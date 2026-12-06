@@ -215,7 +215,7 @@ func f콜백_신호_처리기(콜백 lb.I콜백) (에러 error) {
 		F접속_끊김_설정()
 		go func() {
 			F종료()
-			os.Exit(0)
+			os.Exit(1)
 		}()
 	case lb.P신호_DLL32_종료:
 		lb.F문자열_출력("%v DLL32_종료 신호 수신", lb.F지금().Format("01/02 15:04"))
