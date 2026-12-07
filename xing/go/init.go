@@ -329,21 +329,29 @@ func F종료() {
 
 		F소켓_정리()
 
-		타임_아웃 := time.After(lb.P1분)
+		종료_기한 := lb.F지금().Add(lb.P1분)
 
 		select {
 		case <-Ch모니터링_루틴_종료:
 			//lb.F문자열_출력("모니터링 루틴 종료.")
-		case <-타임_아웃:
+		case <-time.After(time.Until(종료_기한)):
 			//lb.F문자열_출력("종료 타임아웃.")
 		}
 
+	반복문:
 		for i := 0; i < V콜백_도우미_수량; i++ {
+			남은_시간 := time.Until(종료_기한)
+			if 남은_시간 <= 0 {
+				//lb.F문자열_출력("종료 타임아웃.")
+				break
+			}
+
 			select {
 			case <-Ch콜백_도우미_종료:
 				//lb.F문자열_출력("콜백 루틴 %v/%v 종료.", i+1, V콜백_도우미_수량)
-			case <-타임_아웃:
+			case <-time.After(남은_시간):
 				//lb.F문자열_출력("종료 타임아웃.")
+				break 반복문
 			}
 		}
 	}()
