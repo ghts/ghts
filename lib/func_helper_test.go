@@ -506,3 +506,77 @@ func TestF문자열_삽입(t *testing.T) {
 	// 위치가 글자 수를 초과하면 패닉
 	th.F테스트_패닉_발생(t, func() { F문자열_삽입("가나다", "X", 4) })
 }
+
+func TestF실행경로_추가(t *testing.T) {
+	if runtime.GOOS != "windows" {
+		t.Skip("PATH 구분자(;) 검증은 Windows 전용이다.")
+	}
+
+	임시디렉토리 := t.TempDir()
+	임시파일경로 := filepath.Join(임시디렉토리, "가상_DLL.dll")
+	if 에러 := os.WriteFile(임시파일경로, []byte("x"), 0o644); 에러 != nil {
+		t.Fatal(에러)
+	}
+
+	t.Run("PATH에_없으면_추가한다", func(t *testing.T) {
+		t.Setenv("PATH", `C:\Windows;C:\Go`)
+
+		if 에러 := F실행경로_추가(임시파일경로); 에러 != nil {
+			t.Fatal(에러)
+		}
+
+		if !strings.HasPrefix(os.Getenv("PATH"), 임시디렉토리+";") {
+			t.Errorf("PATH 최상위에 추가되지 않음 : %s", os.Getenv("PATH"))
+		}
+	})
+
+	t.Run("마지막_항목_세미콜론_없어도_중복_추가하지_않는다", func(t *testing.T) {
+		// 기존 코드(Contains(디렉토리명+";"))는 마지막 항목을 못 찾아 중복 추가했다.
+		t.Setenv("PATH", `C:\Windows;`+임시디렉토리)
+
+		if 에러 := F실행경로_추가(임시파일경로); 에러 != nil {
+			t.Fatal(에러)
+		}
+
+		if 개수 := strings.Count(os.Getenv("PATH"), 임시디렉토리); 개수 != 1 {
+			t.Errorf("중복 추가됨(횟수=%d) : %s", 개수, os.Getenv("PATH"))
+		}
+	})
+
+	t.Run("접두사가_비슷한_다른_경로는_포함으로_판정하지_않는다", func(t *testing.T) {
+		// 'C:\Go'와 접두가 같은 'C:\Golang'이 있어도 별개 항목으로 취급해야 한다.
+		t.Setenv("PATH", `C:\Windows;`+임시디렉토리+`_접미;C:\Go`)
+
+		if 에러 := F실행경로_추가(임시파일경로); 에러 != nil {
+			t.Fatal(에러)
+		}
+
+		if !strings.HasPrefix(os.Getenv("PATH"), 임시디렉토리+";") {
+			t.Errorf("별개 경로로 취급되어 추가되지 않음 : %s", os.Getenv("PATH"))
+		}
+	})
+
+	t.Run("슬래시_표기_차이도_동일_경로로_판정한다", func(t *testing.T) {
+		t.Setenv("PATH", `C:\Windows;`+strings.ReplaceAll(임시디렉토리, `\`, `/`))
+
+		if 에러 := F실행경로_추가(임시파일경로); 에러 != nil {
+			t.Fatal(에러)
+		}
+
+		if 개수 := strings.Count(os.Getenv("PATH"), "Windows"); 개수 != 1 {
+			t.Errorf("중복 추가됨(횟수=%d) : %s", 개수, os.Getenv("PATH"))
+		}
+	})
+
+	t.Run("대소문자_차이도_동일_경로로_판정한다", func(t *testing.T) {
+		t.Setenv("PATH", `C:\Windows;`+strings.ToUpper(임시디렉토리))
+
+		if 에러 := F실행경로_추가(임시파일경로); 에러 != nil {
+			t.Fatal(에러)
+		}
+
+		if 개수 := strings.Count(strings.ToLower(os.Getenv("PATH")), strings.ToLower(임시디렉토리)); 개수 != 1 {
+			t.Errorf("중복 추가됨(횟수=%d) : %s", 개수, os.Getenv("PATH"))
+		}
+	})
+}

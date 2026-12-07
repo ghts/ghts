@@ -763,15 +763,26 @@ func F실행경로_추가(파일경로 string) error {
 		return 에러
 	}
 
+	// filepath.Clean : OS 규칙에 맞게 '슬래시/역슬래시 통일'과 '후행 구분자 제거'를 수행한다.
+	디렉토리명 = filepath.Clean(디렉토리명)
 	기존_실행경로 := os.Getenv("PATH")
-	if strings.Contains(기존_실행경로, 디렉토리명+";") {
-		// 이미 경로에 포함되어 있음.
-		return nil
+
+	// Windows 경로 대소문자 무시, 그 외 OS는 대소문자 구분.
+	경로_동일_여부 := strings.EqualFold
+	if runtime.GOOS != "windows" {
+		경로_동일_여부 = func(좌변, 우변 string) bool { return 좌변 == 우변 }
 	}
 
-	디렉토리명 = strings.Replace(디렉토리명, "/", `\`, -1)
+	// OS별 경로 목록 구분자(filepath.SplitList)로 분리해 항목 단위로 비교.
+	for _, 항목 := range filepath.SplitList(기존_실행경로) {
+		if 항목 = F앞뒤_공백_제거(항목); 항목 == "" {
+			continue
+		} else if 경로_동일_여부(filepath.Clean(항목), 디렉토리명) {
+			return nil // 이미 경로에 포함되어 있음.
+		}
+	}
 
-	return os.Setenv("PATH", 디렉토리명+";"+기존_실행경로)
+	return os.Setenv("PATH", 디렉토리명+string(os.PathListSeparator)+기존_실행경로)
 }
 
 func F디렉토리명(파일경로 string) (string, error) {
