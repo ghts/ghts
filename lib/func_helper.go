@@ -1,7 +1,6 @@
 package lib
 
 import (
-	"bytes"
 	"context"
 	"encoding/csv"
 	"encoding/gob"
@@ -794,15 +793,18 @@ func F현재_디렉토리() string {
 	return F확인2(os.Getwd())
 }
 
+// F문자열_삽입은 대상_문자열의 위치 인덱스에 삽입할_문자열을 끼워 넣는다.
+// 위치는 글자(rune) 기준 인덱스이며, 0~글자수 범위의 값만 허용한다.
 func F문자열_삽입(대상_문자열 string, 삽입할_문자열 string, 위치 int) string {
-	if len(대상_문자열) < 위치 {
-		panic(New에러("대상 문자열의 길이가 너무 짧습니다. %v %v '%v'", len(대상_문자열), 위치, 대상_문자열))
+	글자_모음 := []rune(대상_문자열)
+	if len(글자_모음) < 위치 {
+		panic(New에러("대상 문자열의 길이가 너무 짧습니다. %v %v '%v'", len(글자_모음), 위치, 대상_문자열))
 	}
 
-	버퍼 := new(bytes.Buffer)
-	버퍼.WriteString(대상_문자열[:위치])
+	버퍼 := new(strings.Builder)
+	버퍼.WriteString(string(글자_모음[:위치]))
 	버퍼.WriteString(삽입할_문자열)
-	버퍼.WriteString(대상_문자열[위치:])
+	버퍼.WriteString(string(글자_모음[위치:]))
 
 	return 버퍼.String()
 }
