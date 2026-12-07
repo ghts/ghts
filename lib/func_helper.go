@@ -567,9 +567,7 @@ func F자료형(값 any) reflect.Type {
 }
 
 func F자료형_문자열(값 any) string {
-	자료형 := F자료형(값)
-
-	if 자료형 == nil {
+	if 자료형 := F자료형(값); 자료형 == nil {
 		return F포맷된_문자열("%T", nil)
 	} else {
 		return 자료형.String()
@@ -577,10 +575,14 @@ func F자료형_문자열(값 any) string {
 }
 
 func F자료형_문자열_단순형(값 any) string {
-	자료형 := F자료형(값).String()
-	시작_인덱스 := strings.Index(자료형, ".") + 1
+	if 자료형 := F자료형(값); 자료형 == nil {
+		return F포맷된_문자열("%T", nil)
+	} else {
+		자료형_문자열 := 자료형.String()
+		시작_인덱스 := strings.Index(자료형_문자열, ".") + 1
 
-	return 자료형[시작_인덱스:]
+		return 자료형_문자열[시작_인덱스:]
+	}
 }
 
 func F종류(값 any) reflect.Kind {

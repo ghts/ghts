@@ -398,21 +398,10 @@ func TestF바이트_변환값_해석(t *testing.T) {
 			해석값, 에러 := 매개체.S해석기(F바이트_변환값_해석).G해석값()
 			th.F테스트_에러없음(t, 에러)
 
-			자료형_문자열 := strings.Replace(f자료형_문자열(해석값), "*", "", -1)
+			자료형_문자열 := strings.Replace(F자료형_문자열_단순형(해석값), "*", "", -1)
 			th.F테스트_같음(t, 자료형_문자열, 매개체.G자료형_문자열())
 		}
 	}
-}
-
-func f자료형_문자열(값 any) string {
-	if 값 == nil {
-		return "nil"
-	}
-
-	자료형 := reflect.TypeOf(값).String()
-	시작_인덱스 := strings.Index(자료형, ".") + 1
-
-	return 자료형[시작_인덱스:]
 }
 
 func TestF2한국_시간(t *testing.T) {
