@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/binary"
 	"errors"
+	"math"
 	"reflect"
 	"strings"
 )
@@ -286,6 +287,10 @@ func (s *S바이트_변환_모음) IsNil(인덱스 int) bool {
 
 func (s *S바이트_변환_모음) MarshalBinary() (바이트_모음 []byte, 에러 error) {
 	defer S예외처리{M에러: &에러, M에러_실행: func() { 바이트_모음 = nil }}.S실행()
+
+	if len(s.M바이트_변환_모음) > math.MaxUint16 {
+		return nil, New에러("*S바이트_변환_모음.MarshalBinary() : 구성원 수량이 너무 많음. %v개 (최대 %v개)", len(s.M바이트_변환_모음), math.MaxUint16)
+	}
 
 	수량 := make([]byte, 2)
 	binary.LittleEndian.PutUint16(수량, uint16(len(s.M바이트_변환_모음))) // 인텔 및 AMD 계열 CPU는 리틀 엔디언
