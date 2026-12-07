@@ -60,7 +60,7 @@ func F바이트_복사_실수(바이트_배열 []byte, 값 any, 소숫점_이하
 	case float64:
 		문자열 = strconv.FormatFloat(변환값, 'f', 소숫점_이하_자릿수, 64)
 	case float32:
-		문자열 = strconv.FormatFloat(float64(변환값), 'f', 소숫점_이하_자릿수, 64)
+		문자열 = strconv.FormatFloat(float64(변환값), 'f', 소숫점_이하_자릿수, 32)
 	case int:
 		문자열 = strconv.FormatFloat(float64(변환값), 'f', 소숫점_이하_자릿수, 64)
 	case int8:
