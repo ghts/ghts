@@ -163,7 +163,7 @@ func f테스트_거짓임(t testing.TB, false이어야_하는_조건 bool, 출�
 		출력_문자열 += f변수값_자료형_문자열(출력값_모음...)
 	}
 
-	f문자열_출력(출력_문자열)
+	f문자열_출력_도우미(true, 출력_문자열)
 
 	t.Fail()
 }
@@ -538,21 +538,6 @@ func f변수값_자료형_문자열(값_모음 ...any) string {
 	}
 
 	return 버퍼.String()
-}
-
-func f문자열_출력(포맷_문자열 string, 추가_매개변수 ...any) {
-	버퍼 := new(bytes.Buffer)
-	버퍼.WriteString(strings.TrimSpace(포맷_문자열))
-
-	위치 := f소스코드_위치(1)
-	if !strings.Contains(포맷_문자열, 위치) {
-		버퍼.WriteString("\t")
-		버퍼.WriteString(위치)
-	}
-
-	버퍼.WriteString("\n")
-
-	log.Printf(버퍼.String(), 추가_매개변수...)
 }
 
 func f에러_출력(에러 any, 추가_매개변수 ...any) {
