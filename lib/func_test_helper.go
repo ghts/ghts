@@ -224,8 +224,6 @@ func F중복없는_문자열_출력(포맷_문자열 string, 인수 ...any) {
 var 로그_파일 *os.File
 
 func F로그_설정_화면_파일_동시() {
-	f로그_파일_정리()
-
 	if F환경변수("LOG_MODE") == "TEST" {
 		F로그_설정_화면only()
 		return
@@ -262,31 +260,38 @@ func F로그_메시지에서_타임_스탬프_없애기() {
 	log.SetFlags(log.Flags() &^ (log.Ldate | log.Ltime))
 }
 
-func f로그_파일_정리() {
-	// 에러가 발생하더라도, 에러 발생하기전까지 읽어들였던 내용에 대해서라도 처리.
-	파일_모음, _ := os.ReadDir(".")
-	지금 := F지금()
+func F로그_파일_정리() {
+	파일_모음, 에러 := os.ReadDir(".")
+	if 에러 != nil {
+		F에러_출력("로그 파일 정리 : 디렉터리 읽기 오류 : %v", 에러)
+		return
+	}
+
+	삭제 := func(파일명 string) {
+		if 삭제_에러 := os.Remove(파일명); 삭제_에러 != nil {
+			F에러_출력("로그 파일 삭제 오류 : %v\n%v", 파일명, 삭제_에러)
+		}
+	}
 
 	for _, 파일 := range 파일_모음 {
-		if 파일 == nil {
-			continue
-		}
-
-		파일명 := 파일.Name()
-
-		if !strings.HasPrefix(파일명, "log_") ||
+		if 파일명 := 파일.Name(); !strings.HasPrefix(파일명, "log_") ||
 			!strings.HasSuffix(파일명, ".txt") ||
 			len(파일명) < 8 {
-			continue
-		}
-
-		생성_시각_문자열 := 파일명[4 : len(파일명)-4]
-		if len(생성_시각_문자열) != 14 {
+			// PASS. 로그 파일 아님.
+		} else if 로그_파일 != nil && 파일명 == 로그_파일.Name() {
+			// PASS. 현재 사용 중인 로그 파일은 삭제하지 않는다.
+		} else if 정보, 에러 := 파일.Info(); 에러 != nil {
+			F에러_출력("로그 파일 정보 확인 오류 : %v\n%v", 파일명, 에러)
+		} else if 정보.IsDir() {
+			// PASS. 디렉토리는 무시.
+		} else if 정보.Size() < 500 {
+			삭제(파일명) // 500바이트 미만인 사실상 빈 로그 파일 삭제.
+		} else if 생성_시각_문자열 := 파일명[4 : len(파일명)-4]; len(생성_시각_문자열) != 14 {
 			F문자열_출력("예상하지 못한 생성 시각 문자열 길이 : %v", len(생성_시각_문자열))
 		} else if 생성_시각, 에러 := F2포맷된_시각("20060102150405", 생성_시각_문자열); 에러 != nil {
 			F문자열_출력("생성 시각 문자열 해석 오류 : %v", 생성_시각_문자열)
-		} else if 생성_시각.Before(지금.AddDate(0, -1, 0)) {
-			os.Remove(파일명) // 1달 지난 로그 파일 삭제
+		} else if 생성_시각.Before(F금일().AddDate(0, 0, -10)) {
+			삭제(파일명) // 10일 경과한 로그 파일 삭제.
 		}
 	}
 }
