@@ -62,12 +62,14 @@ func f한국증시_거래시간_도우미(시작_시간, 시작_분, 종료_시�
 	return 지금.After(시작_시각) && 지금.Before(종료_시각)
 }
 
-func F대기_한국_시각(시, 분, 초 int) {
+func F대기_한국_시각(시, 분, 초 int) (공통_종료 bool) {
 	목표_시각 := F금일_보정_시각(시, 분, 초)
-	지금 := lb.F지금()
 
-	if 목표_시각.After(지금) {
-		lb.F대기(목표_시각.Sub(지금))
+	select {
+	case <-lb.Ch공통_종료():
+		return true
+	case <-time.After(목표_시각.Sub(lb.F지금())):
+		return false
 	}
 }
 

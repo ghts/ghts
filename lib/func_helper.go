@@ -380,9 +380,22 @@ func F절대값[T T숫자](값 T) T {
 	return 값
 }
 
-func F대기(기간 time.Duration) { time.Sleep(기간) }
-func F대기_초[T constraints.Integer | constraints.Float](초 T) {
-	time.Sleep(P1초 * time.Duration(초))
+func F대기(기간 time.Duration) (공통_종료 bool) {
+	select {
+	case <-Ch공통_종료():
+		return true
+	case <-time.After(기간):
+		return false
+	}
+}
+
+func F대기_초[T constraints.Integer | constraints.Float](초 T) (공통_종료 bool) {
+	select {
+	case <-Ch공통_종료():
+		return true
+	case <-time.After(P1초 * time.Duration(초)):
+		return false
+	}
 }
 
 func F인터넷에_접속됨() bool {
