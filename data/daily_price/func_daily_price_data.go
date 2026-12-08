@@ -4,6 +4,7 @@ import (
 	"bytes"
 
 	lb "github.com/ghts/ghts/lib"
+	ldb "github.com/ghts/ghts/lib/db"
 	mt "github.com/ghts/ghts/lib/market_time"
 	xt "github.com/ghts/ghts/xing/base"
 	xing "github.com/ghts/ghts/xing/go"
@@ -248,7 +249,6 @@ func F일일_가격정보_테이블_생성(db *sql.DB) error {
 	SQL.WriteString("PRIMARY KEY (code,date)")
 	SQL.WriteString(")")
 
-	_, 에러 := db.Exec(SQL.String())
-
-	return 에러
+	// DDL_1회_실행로 매 호출마다의 CREATE 문 실행을 건너뛴다.
+	return ldb.DDL_1회_실행(db, SQL.String())
 }

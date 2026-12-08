@@ -37,7 +37,7 @@ func DB_SQLite(DSN string) (*sql.DB, error) {
 		return nil, 에러
 	}
 
-	db.SetMaxOpenConns(10)
+	db.SetMaxOpenConns(3)
 	db.SetMaxIdleConns(10)
 	db.SetConnMaxLifetime(lb.P1시간)
 
