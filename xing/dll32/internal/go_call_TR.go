@@ -48,7 +48,7 @@ func go함수_호출_도우미(ch초기화, ch종료 chan lb.T신호) {
 			return
 		default:
 			F윈도우_메시지_처리()
-			lb.F대기(lb.P100밀리초)
+			lb.F대기(lb.P300밀리초)
 		}
 	}
 }
