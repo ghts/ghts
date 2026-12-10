@@ -312,49 +312,47 @@ func DLL32_종료() (에러 error) {
 }
 
 func F종료() {
-	func() {
-		defer lb.S예외처리{}.S실행()
+	defer lb.S예외처리{}.S실행()
 
-		종료_잠금.Lock()
-		defer func() {
-			종료_시각.S값(lb.F지금())
-			종료_잠금.Unlock()
-		}()
+	종료_잠금.Lock()
+	defer func() {
+		종료_시각.S값(lb.F지금())
+		종료_잠금.Unlock()
+	}()
 
-		if lb.F지금().Before(종료_시각.G값().Add(lb.P3분)) {
-			return // 중복 실행 방지.
-		} else if 에러 := DLL32_종료(); 에러 != nil {
-			lb.F문자열_출력("DLL32 종료 실패 : %v", 에러)
+	if lb.F지금().Before(종료_시각.G값().Add(lb.P3분)) {
+		return // 중복 실행 방지.
+	} else if 에러 := DLL32_종료(); 에러 != nil {
+		lb.F문자열_출력("DLL32 종료 실패 : %v", 에러)
+	}
+
+	F소켓_정리() // 공통 종료 닫기 포함.
+
+	종료_기한 := lb.F지금().Add(lb.P1분)
+
+	select {
+	case <-Ch모니터링_루틴_종료:
+		//lb.F문자열_출력("모니터링 루틴 종료.")
+	case <-time.After(time.Until(종료_기한)):
+		//lb.F문자열_출력("종료 타임아웃.")
+	}
+
+반복문:
+	for i := 0; i < V콜백_도우미_수량; i++ {
+		남은_시간 := time.Until(종료_기한)
+		if 남은_시간 <= 0 {
+			//lb.F문자열_출력("종료 타임아웃.")
+			break
 		}
-
-		F소켓_정리()
-
-		종료_기한 := lb.F지금().Add(lb.P1분)
 
 		select {
-		case <-Ch모니터링_루틴_종료:
-			//lb.F문자열_출력("모니터링 루틴 종료.")
-		case <-time.After(time.Until(종료_기한)):
+		case <-Ch콜백_도우미_종료:
+			//lb.F문자열_출력("콜백 루틴 %v/%v 종료.", i+1, V콜백_도우미_수량)
+		case <-time.After(남은_시간):
 			//lb.F문자열_출력("종료 타임아웃.")
+			break 반복문
 		}
-
-	반복문:
-		for i := 0; i < V콜백_도우미_수량; i++ {
-			남은_시간 := time.Until(종료_기한)
-			if 남은_시간 <= 0 {
-				//lb.F문자열_출력("종료 타임아웃.")
-				break
-			}
-
-			select {
-			case <-Ch콜백_도우미_종료:
-				//lb.F문자열_출력("콜백 루틴 %v/%v 종료.", i+1, V콜백_도우미_수량)
-			case <-time.After(남은_시간):
-				//lb.F문자열_출력("종료 타임아웃.")
-				break 반복문
-			}
-		}
-	}()
+	}
 }
 
 func F소켓_정리() {
