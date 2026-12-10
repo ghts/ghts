@@ -660,14 +660,11 @@ func F공통_종료_채널_닫힘() bool {
 	}
 }
 
-func F공통_종료_채널_닫기() {
-	if !F공통_종료_채널_닫힘() {
-		close(ch공통_종료_채널)
-	}
-}
+// once공통_종료_채널_닫기 : ch공통_종료_채널은 재설정되지 않으므로, sync.Once로 이중 close를 원천 차단한다.
+var once공통_종료_채널_닫기 sync.Once
 
-func F공통_종료_채널_재설정() {
-	ch공통_종료_채널 = make(chan T신호)
+func F공통_종료_채널_닫기() {
+	once공통_종료_채널_닫기.Do(func() { close(ch공통_종료_채널) })
 }
 
 func F파일_존재함(파일경로 string) bool {
