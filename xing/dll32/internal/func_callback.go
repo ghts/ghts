@@ -108,32 +108,40 @@ func f콜백_동기식(콜백값 lb.I콜백) (에러 error) {
 	return nil
 }
 
+// f바이너리_읽기 : 바이너리 버퍼에서 단일 필드를 읽어온다. (코드 리뷰 #59)
+// 읽기 실패는 버퍼 부족이나 데이터 손상을 의미한다. 부분적으로 읽힌 구조체로 진행하면
+// 길이·포인터 필드가 손상된 값이 되어 후속 로직의 검증이 무력화되므로 즉시 중단한다.
+func f바이너리_읽기(버퍼 *bytes.Buffer, 필드명 string, 대상 any) {
+	if 에러 := binary.Read(버퍼, binary.LittleEndian, 대상); 에러 != nil {
+		panic(lb.New에러with출력("f바이너리_읽기() 바이너리 읽기 실패. 필드 : '%s' 자료형 : '%T' 에러 : %v", 필드명, 대상, 에러))
+	}
+}
+
 func OnTrData(TR데이터 unsafe.Pointer) {
+	defer lb.S예외처리{}.S실행()
+
 	c데이터 := w32.F2Go바이트_모음with길이(TR데이터, xt.Sizeof_TR_DATA)
 	버퍼 := bytes.NewBuffer(c데이터)
 	g := new(xt.TR_DATA)
 
-	if 에러 := binary.Read(버퍼, binary.LittleEndian, &g.RequestID); 에러 != nil {
-		lb.F에러_출력(에러)
-	}
-
-	binary.Read(버퍼, binary.LittleEndian, &g.DataLength)
-	binary.Read(버퍼, binary.LittleEndian, &g.TotalDataBufferSize)
-	binary.Read(버퍼, binary.LittleEndian, &g.ElapsedTime)
-	binary.Read(버퍼, binary.LittleEndian, &g.DataMode)
-	binary.Read(버퍼, binary.LittleEndian, &g.TrCode)
-	binary.Read(버퍼, binary.LittleEndian, &g.X_TrCode)
-	binary.Read(버퍼, binary.LittleEndian, &g.Cont)
-	binary.Read(버퍼, binary.LittleEndian, &g.ContKey)
-	binary.Read(버퍼, binary.LittleEndian, &g.X_ContKey)
-	binary.Read(버퍼, binary.LittleEndian, &g.None)
-	binary.Read(버퍼, binary.LittleEndian, &g.BlockName)
-	binary.Read(버퍼, binary.LittleEndian, &g.X_BlockName)
+	f바이너리_읽기(버퍼, "RequestID", &g.RequestID)
+	f바이너리_읽기(버퍼, "DataLength", &g.DataLength)
+	f바이너리_읽기(버퍼, "TotalDataBufferSize", &g.TotalDataBufferSize)
+	f바이너리_읽기(버퍼, "ElapsedTime", &g.ElapsedTime)
+	f바이너리_읽기(버퍼, "DataMode", &g.DataMode)
+	f바이너리_읽기(버퍼, "TrCode", &g.TrCode)
+	f바이너리_읽기(버퍼, "X_TrCode", &g.X_TrCode)
+	f바이너리_읽기(버퍼, "Cont", &g.Cont)
+	f바이너리_읽기(버퍼, "ContKey", &g.ContKey)
+	f바이너리_읽기(버퍼, "X_ContKey", &g.X_ContKey)
+	f바이너리_읽기(버퍼, "None", &g.None)
+	f바이너리_읽기(버퍼, "BlockName", &g.BlockName)
+	f바이너리_읽기(버퍼, "X_BlockName", &g.X_BlockName)
 
 	// uintptr형식으로 바로 읽어들이면 제대로 읽어들이지 못함.
 	// uint32형식으로 읽은 뒤 f포인터_생성()으로 포인터를 변환하여 버그를 회피.
 	var 주소값 uint32
-	binary.Read(버퍼, binary.LittleEndian, &주소값)
+	f바이너리_읽기(버퍼, "Data_주소값", &주소값)
 	g.Data = f포인터_생성(uintptr(주소값))
 
 	lb.F조건부_패닉(g.Data == nil || g.DataLength < 0 || g.DataLength > g.TotalDataBufferSize,
@@ -218,25 +226,22 @@ func f압축_반복값_해제(g *xt.TR_DATA) []byte {
 }
 
 func OnMessageAndError(MSG데이터 unsafe.Pointer) {
-	defer F메시지_해제(MSG데이터)
+	defer lb.S예외처리{M항상_실행: func() { F메시지_해제(MSG데이터) }}.S실행()
 
 	c데이터 := w32.F2Go바이트_모음with길이(MSG데이터, xt.Sizeof_MSG_DATA)
 	버퍼 := bytes.NewBuffer(c데이터)
 	g := new(xt.MSG_DATA)
 
-	if 에러 := binary.Read(버퍼, binary.LittleEndian, &g.RequestID); 에러 != nil {
-		lb.F에러_출력(에러)
-	}
-
-	binary.Read(버퍼, binary.LittleEndian, &g.SystemError)
-	binary.Read(버퍼, binary.LittleEndian, &g.MsgCode)
-	binary.Read(버퍼, binary.LittleEndian, &g.X_MsgCode)
-	binary.Read(버퍼, binary.LittleEndian, &g.MsgLength)
+	f바이너리_읽기(버퍼, "RequestID", &g.RequestID)
+	f바이너리_읽기(버퍼, "SystemError", &g.SystemError)
+	f바이너리_읽기(버퍼, "MsgCode", &g.MsgCode)
+	f바이너리_읽기(버퍼, "X_MsgCode", &g.X_MsgCode)
+	f바이너리_읽기(버퍼, "MsgLength", &g.MsgLength)
 
 	// uintptr형식으로 바로 읽어들이면 제대로 읽어들이지 못함.
 	// uint32형식으로 읽은 뒤 f포인터_생성()으로 포인터를 변환하여 버그를 회피.
 	var 주소값 uint32
-	binary.Read(버퍼, binary.LittleEndian, &주소값)
+	f바이너리_읽기(버퍼, "MsgData_주소값", &주소값)
 	g.MsgData = f포인터_생성(uintptr(주소값))
 
 	var 에러여부 bool
@@ -277,26 +282,25 @@ func OnReleaseData(식별번호 int) {
 }
 
 func OnRealtimeData(실시간_데이터 unsafe.Pointer) {
+	defer lb.S예외처리{}.S실행()
+
 	c데이터 := w32.F2Go바이트_모음with길이(실시간_데이터, xt.Sizeof_REALTIME_DATA)
 	버퍼 := bytes.NewBuffer(c데이터)
 	g := new(xt.REALTIME_DATA)
 
-	if 에러 := binary.Read(버퍼, binary.LittleEndian, &g.TrCode); 에러 != nil {
-		lb.F에러_출력(에러)
-	}
-
-	binary.Read(버퍼, binary.LittleEndian, &g.X_TrCode)
-	binary.Read(버퍼, binary.LittleEndian, &g.KeyLength)
-	binary.Read(버퍼, binary.LittleEndian, &g.KeyData)
-	binary.Read(버퍼, binary.LittleEndian, &g.X_KeyData)
-	binary.Read(버퍼, binary.LittleEndian, &g.RegKey)
-	binary.Read(버퍼, binary.LittleEndian, &g.X_RegKey)
-	binary.Read(버퍼, binary.LittleEndian, &g.DataLength)
+	f바이너리_읽기(버퍼, "TrCode", &g.TrCode)
+	f바이너리_읽기(버퍼, "X_TrCode", &g.X_TrCode)
+	f바이너리_읽기(버퍼, "KeyLength", &g.KeyLength)
+	f바이너리_읽기(버퍼, "KeyData", &g.KeyData)
+	f바이너리_읽기(버퍼, "X_KeyData", &g.X_KeyData)
+	f바이너리_읽기(버퍼, "RegKey", &g.RegKey)
+	f바이너리_읽기(버퍼, "X_RegKey", &g.X_RegKey)
+	f바이너리_읽기(버퍼, "DataLength", &g.DataLength)
 
 	// uintptr형식으로 바로 읽어들이면 제대로 읽어들이지 못함.
 	// uint32형식으로 읽은 뒤 f포인터_생성()으로 포인터를 변환하여 버그를 회피.
 	var 주소값 uint32
-	binary.Read(버퍼, binary.LittleEndian, &주소값)
+	f바이너리_읽기(버퍼, "Data_주소값", &주소값)
 	g.Data = f포인터_생성(uintptr(주소값))
 
 	lb.F조건부_패닉(g.Data == nil || g.DataLength < 0,
