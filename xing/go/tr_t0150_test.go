@@ -1,10 +1,11 @@
 package xing
 
 import (
+	"testing"
+
 	lb "github.com/ghts/ghts/lib"
 	mt "github.com/ghts/ghts/lib/market_time"
 	"github.com/ghts/ghts/lib/test_helper"
-	"testing"
 )
 
 func TestT0150_현물_당일_매매일지(t *testing.T) {

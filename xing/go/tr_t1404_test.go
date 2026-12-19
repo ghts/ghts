@@ -1,11 +1,12 @@
 package xing
 
 import (
+	"testing"
+	"time"
+
 	lb "github.com/ghts/ghts/lib"
 	"github.com/ghts/ghts/lib/test_helper"
 	"github.com/ghts/ghts/xing/base"
-	"testing"
-	"time"
 )
 
 func TestT1404_관리_종목(t *testing.T) {

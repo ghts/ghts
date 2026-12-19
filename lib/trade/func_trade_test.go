@@ -1,9 +1,10 @@
 package trade
 
 import (
+	"testing"
+
 	lb "github.com/ghts/ghts/lib"
 	"github.com/ghts/ghts/lib/test_helper"
-	"testing"
 )
 
 func TestF와일더_이동_평균_입력_검증(t *testing.T) {

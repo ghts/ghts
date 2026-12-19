@@ -1,11 +1,12 @@
 package xing
 
 import (
+	"math/rand"
+	"testing"
+
 	lb "github.com/ghts/ghts/lib"
 	"github.com/ghts/ghts/lib/test_helper"
 	xt "github.com/ghts/ghts/xing/base"
-	"math/rand"
-	"testing"
 )
 
 func TestT8407_F현물_멀티_현재가_조회(t *testing.T) {

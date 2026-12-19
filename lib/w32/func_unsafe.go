@@ -3,8 +3,9 @@ package w32
 import (
 	"unsafe"
 
-	lb "github.com/ghts/ghts/lib"
 	"golang.org/x/text/encoding/korean"
+
+	lb "github.com/ghts/ghts/lib"
 )
 
 const 단위_오프셋 = unsafe.Sizeof(byte(0))

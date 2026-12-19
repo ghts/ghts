@@ -6,7 +6,6 @@ import (
 	"syscall"
 	"time"
 
-	lb "github.com/ghts/ghts/lib"
 	"go.nanomsg.org/mangos/v3"
 	"go.nanomsg.org/mangos/v3/protocol/pair"
 	"go.nanomsg.org/mangos/v3/protocol/pub"
@@ -16,6 +15,8 @@ import (
 	"go.nanomsg.org/mangos/v3/protocol/req"
 	"go.nanomsg.org/mangos/v3/protocol/sub"
 	_ "go.nanomsg.org/mangos/v3/transport/tcp"
+
+	lb "github.com/ghts/ghts/lib"
 )
 
 func NewNano소켓(종류 lb.T소켓_종류, 주소 string, 접속방식 lb.T소켓_접속방식, 옵션_모음 ...any) (소켓 lb.I소켓, 에러 error) {

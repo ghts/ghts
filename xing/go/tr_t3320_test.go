@@ -1,9 +1,10 @@
 package xing
 
 import (
+	"testing"
+
 	lb "github.com/ghts/ghts/lib"
 	"github.com/ghts/ghts/lib/test_helper"
-	"testing"
 )
 
 func TestT3320_F기업정보_요약(t *testing.T) {

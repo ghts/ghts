@@ -3,8 +3,9 @@ package lib
 import (
 	"testing"
 
-	"github.com/ghts/ghts/lib/test_helper"
 	"golang.org/x/text/encoding/korean"
+
+	"github.com/ghts/ghts/lib/test_helper"
 )
 
 // f테스트용_EUC_KR : 테스트 헬퍼 — UTF-8 Go 문자열을 EUC-KR 원시 바이트로 변환.

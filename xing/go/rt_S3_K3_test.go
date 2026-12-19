@@ -1,12 +1,13 @@
 package xing
 
 import (
+	"testing"
+
 	lb "github.com/ghts/ghts/lib"
 	mt "github.com/ghts/ghts/lib/market_time"
 	"github.com/ghts/ghts/lib/nanomsg"
 	"github.com/ghts/ghts/lib/test_helper"
 	xt "github.com/ghts/ghts/xing/base"
-	"testing"
 )
 
 func TestF체결_실시간_정보(t *testing.T) {

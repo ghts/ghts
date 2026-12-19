@@ -1,8 +1,9 @@
 package dll32
 
 import (
-	"github.com/ghts/ghts/lib/test_helper"
 	"testing"
+
+	"github.com/ghts/ghts/lib/test_helper"
 )
 
 func TestV계좌_비밀번호(t *testing.T) {

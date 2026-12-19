@@ -1,13 +1,12 @@
 package xing
 
 import (
-	"github.com/ghts/ghts/xing/base"
-
 	"testing"
 	"time"
 
 	lb "github.com/ghts/ghts/lib"
 	"github.com/ghts/ghts/lib/test_helper"
+	"github.com/ghts/ghts/xing/base"
 )
 
 func TestT1102_현물_시세_조회(t *testing.T) {

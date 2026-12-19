@@ -1,17 +1,16 @@
 package dll32
 
 import (
+	"bytes"
+	"os"
 	"runtime"
 	"syscall"
+	"time"
+	"unsafe"
 
 	lb "github.com/ghts/ghts/lib"
 	"github.com/ghts/ghts/lib/w32"
 	"github.com/ghts/ghts/xing/base"
-
-	"bytes"
-	"os"
-	"time"
-	"unsafe"
 )
 
 func f초기화_XingAPI() (에러 error) {

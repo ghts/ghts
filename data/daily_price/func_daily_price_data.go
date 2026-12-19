@@ -2,15 +2,14 @@ package daily_price
 
 import (
 	"bytes"
+	"database/sql"
+	"time"
 
 	lb "github.com/ghts/ghts/lib"
 	ldb "github.com/ghts/ghts/lib/db"
 	mt "github.com/ghts/ghts/lib/market_time"
 	xt "github.com/ghts/ghts/xing/base"
 	xing "github.com/ghts/ghts/xing/go"
-
-	"database/sql"
-	"time"
 )
 
 func F당일_일일_가격정보_수집(db *sql.DB) (에러 error) {

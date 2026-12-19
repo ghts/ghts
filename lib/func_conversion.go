@@ -1,13 +1,9 @@
 package lib
 
 import (
+	"bytes"
 	"encoding/gob"
 	"encoding/json"
-	"unicode"
-
-	"golang.org/x/text/encoding/korean"
-
-	"bytes"
 	"math"
 	"math/big"
 	"reflect"
@@ -15,6 +11,9 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
+
+	"golang.org/x/text/encoding/korean"
 )
 
 // 배열은 값으로 복사되므로 배열을 전달 받으면 복사해도 원본에 반영되지 않음.

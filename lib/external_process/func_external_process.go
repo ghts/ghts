@@ -10,8 +10,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	lb "github.com/ghts/ghts/lib"
 	"github.com/mitchellh/go-ps"
+
+	lb "github.com/ghts/ghts/lib"
 )
 
 const p프로세스ID_목록_파일명 = "pid_list.dat"

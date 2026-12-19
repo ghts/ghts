@@ -1,9 +1,10 @@
 package xing
 
 import (
-	"github.com/ghts/ghts/lib/test_helper"
 	"testing"
 	"time"
+
+	"github.com/ghts/ghts/lib/test_helper"
 )
 
 func TestT8428_증시주변_자금_추이(t *testing.T) {

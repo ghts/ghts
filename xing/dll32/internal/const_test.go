@@ -1,8 +1,9 @@
 package dll32
 
 import (
-	"github.com/ghts/ghts/lib/test_helper"
 	"testing"
+
+	"github.com/ghts/ghts/lib/test_helper"
 )
 
 func TestXM메시지_구분_상수(t *testing.T) {

@@ -6,8 +6,9 @@ import (
 	"os"
 	"path/filepath"
 
-	lb "github.com/ghts/ghts/lib"
 	"gopkg.in/ini.v1"
+
+	lb "github.com/ghts/ghts/lib"
 )
 
 func F로그인_설정_화일_읽기() (로그인_정보 *S로그인_정보, 에러 error) {

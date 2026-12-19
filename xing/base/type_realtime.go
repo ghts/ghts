@@ -1,9 +1,9 @@
 package xt
 
 import (
-	lb "github.com/ghts/ghts/lib"
-
 	"time"
+
+	lb "github.com/ghts/ghts/lib"
 )
 
 type S현물_주문_응답_실시간_정보 struct { // 'SCn'

@@ -1,11 +1,12 @@
 package xing
 
 import (
+	"testing"
+	"time"
+
 	lb "github.com/ghts/ghts/lib"
 	"github.com/ghts/ghts/lib/test_helper"
 	xt "github.com/ghts/ghts/xing/base"
-	"testing"
-	"time"
 )
 
 func TestT8411_F현물_차트_분틱(t *testing.T) {

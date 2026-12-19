@@ -2,8 +2,9 @@ package lib
 
 import (
 	"bytes"
-	"github.com/ghts/ghts/lib/test_helper"
 	"testing"
+
+	"github.com/ghts/ghts/lib/test_helper"
 )
 
 func TestS종목_MarshalBinary(t *testing.T) {

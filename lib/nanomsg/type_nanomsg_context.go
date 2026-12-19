@@ -1,8 +1,9 @@
 package nano
 
 import (
-	lb "github.com/ghts/ghts/lib"
 	"go.nanomsg.org/mangos/v3"
+
+	lb "github.com/ghts/ghts/lib"
 )
 
 func New컨텍스트(ctx mangos.Context) lb.I송수신 {

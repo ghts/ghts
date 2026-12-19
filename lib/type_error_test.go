@@ -2,9 +2,10 @@ package lib
 
 import (
 	"errors"
-	"github.com/ghts/ghts/lib/test_helper"
 	"strings"
 	"testing"
+
+	"github.com/ghts/ghts/lib/test_helper"
 )
 
 const 에러_메시지 = "에러 메시지 본문"

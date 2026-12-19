@@ -1,8 +1,9 @@
 package xing
 
 import (
-	"github.com/ghts/ghts/lib/test_helper"
 	"testing"
+
+	"github.com/ghts/ghts/lib/test_helper"
 )
 
 func TestF계좌_관련_함수(t *testing.T) {

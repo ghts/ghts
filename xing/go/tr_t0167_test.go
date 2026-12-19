@@ -1,10 +1,11 @@
 package xing
 
 import (
-	lb "github.com/ghts/ghts/lib"
-	"github.com/ghts/ghts/lib/test_helper"
 	"testing"
 	"time"
+
+	lb "github.com/ghts/ghts/lib"
+	"github.com/ghts/ghts/lib/test_helper"
 )
 
 func TestT0167_시각_조회(t *testing.T) {

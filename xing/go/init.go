@@ -7,11 +7,12 @@ import (
 	"runtime"
 	"time"
 
+	"github.com/mitchellh/go-ps"
+
 	lb "github.com/ghts/ghts/lib"
 	ep "github.com/ghts/ghts/lib/external_process"
 	"github.com/ghts/ghts/lib/nanomsg"
 	"github.com/ghts/ghts/xing/base"
-	"github.com/mitchellh/go-ps"
 )
 
 func F초기화(서버_구분 xt.T서버_구분, 로그인_정보 *xt.S로그인_정보) (에러 error) {

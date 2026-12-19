@@ -1,10 +1,11 @@
 package lib
 
 import (
-	"github.com/ghts/ghts/lib/test_helper"
 	"math/big"
 	"testing"
 	"time"
+
+	"github.com/ghts/ghts/lib/test_helper"
 )
 
 func TestS바이트_변환_매개체(t *testing.T) {

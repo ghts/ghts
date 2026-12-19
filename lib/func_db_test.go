@@ -5,8 +5,9 @@ import (
 	"math/big"
 	"testing"
 
-	"github.com/ghts/ghts/lib/test_helper"
 	_ "modernc.org/sqlite"
+
+	"github.com/ghts/ghts/lib/test_helper"
 )
 
 func TestDB질의(t *testing.T) {

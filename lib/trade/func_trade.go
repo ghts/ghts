@@ -1,10 +1,10 @@
 package trade
 
 import (
-	lb "github.com/ghts/ghts/lib"
-
 	"math"
 	"strings"
+
+	lb "github.com/ghts/ghts/lib"
 )
 
 func F단순_이동_평균(값_모음 []float64, 윈도우_크기 int) []float64 {

@@ -2,10 +2,11 @@ package lib
 
 import (
 	"bytes"
-	"github.com/ghts/ghts/lib/test_helper"
 	"log"
 	"strings"
 	"testing"
+
+	"github.com/ghts/ghts/lib/test_helper"
 )
 
 // TestS예외처리_출력_숨김_실행중_변경 : 함수 실행 중 S예외처리.M출력_숨김의 값을 변경하면,

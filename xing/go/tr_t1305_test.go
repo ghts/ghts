@@ -1,12 +1,12 @@
 package xing
 
 import (
-	"github.com/ghts/ghts/xing/base"
+	"testing"
 	"time"
 
 	lb "github.com/ghts/ghts/lib"
 	"github.com/ghts/ghts/lib/test_helper"
-	"testing"
+	"github.com/ghts/ghts/xing/base"
 )
 
 func TestT1305_기간별_주가_조회(t *testing.T) {

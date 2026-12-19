@@ -1,16 +1,15 @@
 package xing
 
 import (
+	"fmt"
 	"os"
+	"strconv"
+	"strings"
+	"time"
 
 	lb "github.com/ghts/ghts/lib"
 	"github.com/ghts/ghts/lib/trade"
 	"github.com/ghts/ghts/xing/base"
-
-	"fmt"
-	"strconv"
-	"strings"
-	"time"
 )
 
 // P최대_반복_조회_횟수 : 연속키를 사용하는 반복 조회 TR 다수가 공유하는 최대 반복 횟수.

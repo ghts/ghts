@@ -4,11 +4,10 @@ import (
 	"bytes"
 	"encoding/binary"
 	"strconv"
+	"time"
 
 	lb "github.com/ghts/ghts/lib"
 	trade "github.com/ghts/ghts/lib/trade"
-
-	"time"
 )
 
 type T1404_관리종목_조회_질의값 struct {

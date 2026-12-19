@@ -1,8 +1,9 @@
 package xing
 
 import (
-	"github.com/ghts/ghts/lib/test_helper"
 	"testing"
+
+	"github.com/ghts/ghts/lib/test_helper"
 )
 
 func TestCSPAQ22200_현물계좌_예수금_주문가능금액(t *testing.T) {

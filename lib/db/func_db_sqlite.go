@@ -4,8 +4,9 @@ import (
 	"database/sql"
 	"strings"
 
-	lb "github.com/ghts/ghts/lib"
 	_ "modernc.org/sqlite" // 실제로 사용하는 드라이버 — 항상 컴파일됨
+
+	lb "github.com/ghts/ghts/lib"
 )
 
 // DSN_MySQL : MySQL DSN 문자열 생성.

@@ -1,9 +1,10 @@
 package dll32
 
 import (
+	"testing"
+
 	lb "github.com/ghts/ghts/lib"
 	"github.com/ghts/ghts/lib/test_helper"
-	"testing"
 )
 
 func TestC컴파일러_의존성_확인(t *testing.T) {
